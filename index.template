@@ -7,7 +7,7 @@
 <meta property="og:title" content="RAXT"><meta property="og:type" content="website">
 <script type="application/ld+json">__SEO__</script>
 <style>__CSS__</style>
-<noscript><style>#welcome,#loverboy,.openpaper,#morePhotos,#moreLPs,#subscribe,.chapters,.language,#menu,#expand{display:none}body.locked{overflow:auto}#site{visibility:visible}.vinyls .lp[hidden]{display:block!important}#bio .reveal span{color:inherit}</style></noscript>
+<noscript><style>#welcome,#loverboy,.openpaper,#morePhotos,#moreLPs,#subscribe,.chapters,.language,#menu,#expand{display:none}body.locked{overflow:auto}#site{visibility:visible}.vinyls .lp[hidden]{display:block!important}#clips [data-extra]{display:flex!important}#bio .reveal span{color:inherit}</style></noscript>
 </head>
 <body class="locked">
 <div id="welcome">
@@ -58,7 +58,9 @@ __SYMBOLS__
 <div class="grid" id="albums">__TRACKS__</div></section>
 <section id="videos" class="block">
 <div class="title"><h2 data-en="Music videos">Videos musicales</h2><a class="label" href="__YOUTUBE__" target="_blank" rel="noopener">YouTube</a></div>
-<div class="grid" id="clips">__VIDEOS__</div></section>
+<div class="grid" id="clips">__VIDEOS__</div>
+<button type="button" class="label" id="moreArt" aria-expanded="false" aria-controls="artTracks" hidden>Ver más</button>
+</section>
 <section id="bio" class="block">
 <div class="label" data-en="Biography">Biografía</div>
 <p class="reveal" data-en="H Luis Enriquez Narvaez first took the mic in freestyle battles in 2016. He comes from San Pedro, in Colombia’s Alto Putumayo region. He signs his songs as RAXT. His other tag is Loverboy.">H Luis Enriquez Narvaez empezó en las batallas de freestyle en 2016. Viene de San Pedro, en el Alto Putumayo colombiano. Firma sus canciones como RAXT. Su otro tag es Loverboy.</p>

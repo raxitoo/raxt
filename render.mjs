@@ -11,14 +11,17 @@ export function tracksHtml(tracks,lang="es"){
   return tracks.map(t=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(t.url)+'"><img loading="lazy" src="'+escapeHTML(t.cover)+'" alt="'+(lang==="en"?"Cover of ":"Portada de ")+escapeHTML(t.title)+'"><strong>'+escapeHTML(t.title)+'</strong><small>'+escapeHTML(t.artists.join(' · '))+'</small></a>').join('')
 }
 export function videosHtml(videos,lang='es'){
-  const card=t=>{
+  const card=(t,index)=>{
     const url=t.playlist?'https://www.youtube.com/playlist?list='+t.playlist:'https://www.youtube.com/watch?v='+t.id
     const list=t.playlist?' data-playlist="'+escapeHTML(t.playlist)+'"':''
+    const extra=t.kind==='art'&&index>=4?' data-extra hidden':''
     const edition=t.alternate?'<small>'+(lang==='en'?'Second edition':'Segunda edición')+'</small>':''
-    return '<a data-video="'+escapeHTML(t.id)+'"'+list+' target="_blank" rel="noopener noreferrer" href="'+escapeHTML(url)+'"><img '+(t.square?'class="single" ':'')+'loading="lazy" src="'+escapeHTML(t.cover)+'" alt=""><span class="play" aria-hidden="true"></span><strong>'+escapeHTML(t.title)+edition+'</strong></a>'
+    return '<a data-video="'+escapeHTML(t.id)+'"'+list+extra+' target="_blank" rel="noopener noreferrer" href="'+escapeHTML(url)+'"><img '+(t.square?'class="single" ':'')+'loading="lazy" src="'+escapeHTML(t.cover)+'" alt=""><span class="play" aria-hidden="true"></span><strong>'+escapeHTML(t.title)+edition+'</strong></a>'
   }
-  const group=(kind,label)=>{const items=videos.filter(t=>t.kind===kind);return items.length?(label?'<h3>'+label+'</h3>':'')+'<section class="'+kind+'">'+items.map(card).join('')+'</section>':''}
-  return group('video','')+group('art','Art tracks')
+  const clips=videos.filter(t=>t.kind==='video')
+  const art=videos.filter(t=>t.kind==='art')
+  return (clips.length?'<section class="video">'+clips.map(card).join('')+'</section>':'')+
+    (art.length?'<h3 id="artTitle">Art tracks</h3><section class="art" id="artTracks" aria-labelledby="artTitle">'+art.map(card).join('')+'</section>':'')
 }
 export function showHtml(shows,lang='es'){
   const en=lang==='en'

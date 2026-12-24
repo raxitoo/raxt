@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
+import {videosHtml} from './render.mjs'
 const read=path=>readFileSync('dist/'+path,'utf8')
 const html=read('index.html')
 const profile=read('artista/index.html')
@@ -82,11 +83,27 @@ test('La selección de Spotify coincide con los cuatro primeros lanzamientos de 
   assert.equal(art.length,11)
   assert.equal(clips.length,4)
   for(const t of clips)assert.ok(art.some(x=>x.title===t.title))
-  const cards=html.match(/<section class="art">([\s\S]*?)<\/section>/)[1]
+  const cards=html.match(/<section class="art" [^>]+>([\s\S]*?)<\/section>/)[1]
   assert.equal(cards.match(/data-playlist="/g).length,11)
   for(const t of art)assert.ok(cards.includes('href="https://www.youtube.com/playlist?list='+t.playlist+'"'))
   const stories=JSON.parse(html.match(/<script id="editorial" type="application\/json">(.*?)<\/script>/)[1])
   for(const lang of ['en','es'])assert.ok(stories[lang][order[3]].length>=3)
+})
+
+test('Art tracks deja cuatro portadas y agrupa el resto, sin ocultar videoclips',()=>{
+  const {videos}=JSON.parse(readFileSync('public/catalog.json','utf8'))
+  const art=videos.filter(t=>t.kind==='art')
+  assert.match(html,/id="moreArt" aria-expanded="false" aria-controls="artTracks"/)
+  for(const lang of ['es','en']){
+    const block=videosHtml(videos,lang)
+    if(lang==='es')assert.ok(html.includes(block))
+    const [clips,cards]=block.split('<h3 id="artTitle">')
+    assert.doesNotMatch(clips,/data-extra| hidden/)
+    const links=[...cards.matchAll(/<a data-video="([^"]+)"([^>]*)>/g)]
+    assert.deepEqual(links.filter(m=>!m[2].includes(' hidden')).map(m=>m[1]),art.slice(0,4).map(t=>t.id))
+    assert.deepEqual(links.filter(m=>m[2].includes(' data-extra hidden')).map(m=>m[1]),art.slice(4).map(t=>t.id))
+    assert.doesNotMatch(videosHtml(art.slice(0,4),lang),/data-extra/)
+  }
 })
 
 test('Los controles se reducen al mapa, el periódico y los pequeños candados de la tienda',()=>{

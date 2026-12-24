@@ -386,6 +386,21 @@ moreLPs.onclick=e=>{
   },{passive:true})
   el.addEventListener('pointerleave',()=>el.style.removeProperty('--light-x'))
 }
+const moreArt=$('#moreArt')
+function showArtTracks(expanded,keyboard=false){
+  const extras=document.querySelectorAll('#artTracks [data-extra]')
+  moreArt.hidden=!extras.length
+  const open=expanded&&extras.length>0
+  for(const card of extras)card.hidden=!open
+  moreArt.setAttribute('aria-expanded',String(open))
+  moreArt.textContent=open?tr('Ver menos','Show less'):tr('Ver más','Show more')
+  if(open&&keyboard)extras[0].focus()
+}
+moreArt.onclick=e=>{
+  const open=moreArt.getAttribute('aria-expanded')==='false'
+  showArtTracks(open,e.detail===0)
+  if(!open&&$('#artTitle').getBoundingClientRect().top<0)$('#artTitle').scrollIntoView({behavior:'instant'})
+}
 const player=$('#player')
 $('#clips').addEventListener('click',e=>{
   const a=e.target.closest('[data-video]')
@@ -525,7 +540,10 @@ viewer.addEventListener('touchend',e=>{
 viewer.onclose=()=>{swipe=null;sequence=[];$('#photo img').removeAttribute('src')}
 function update(data){
   Object.assign(cat,data)
-  $('#albums').innerHTML=tracksHtml(cat.tracks,lang);$('#clips').innerHTML=videosHtml(cat.videos,lang);displayPhotos()
+  $('#albums').innerHTML=tracksHtml(cat.tracks,lang)
+  $('#clips').innerHTML=videosHtml(cat.videos,lang)
+  showArtTracks(moreArt.getAttribute('aria-expanded')==='true')
+  displayPhotos()
   $('#showLock').hidden=cat.shows.length>0
   $('#dates').innerHTML=showHtml(cat.shows,lang)
   if(cat.booking){$('#booking').href='mailto:'+cat.booking;$('#booking').textContent=cat.booking}
