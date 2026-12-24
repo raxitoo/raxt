@@ -7,6 +7,10 @@ export function ext(url,label,cls=''){
 export function featuredRelease(catalog){
   return catalog.tracks.find(t=>t.title===catalog.featuredTrack) || catalog.tracks[0]
 }
+// Loverboy follows release dates independently of the featured streaming order.
+export function paperTracks(tracks,issue){
+  return tracks.filter(t=>issue[t.title]).sort((a,b)=>(b.date||'').localeCompare(a.date||''))
+}
 export function tracksHtml(tracks,lang="es"){
   return tracks.map(t=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(t.url)+'"><img loading="lazy" src="'+escapeHTML(t.cover)+'" alt="'+(lang==="en"?"Cover of ":"Portada de ")+escapeHTML(t.title)+'"><strong>'+escapeHTML(t.title)+'</strong><small>'+escapeHTML(t.artists.join(' · '))+'</small></a>').join('')
 }

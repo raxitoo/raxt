@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
-import {videosHtml} from './render.mjs'
+import {videosHtml,paperTracks} from './render.mjs'
 const read=path=>readFileSync('dist/'+path,'utf8')
 const html=read('index.html')
 const profile=read('artista/index.html')
@@ -103,6 +103,19 @@ test('Art tracks deja cuatro portadas y agrupa el resto, sin ocultar videoclips'
     assert.deepEqual(links.filter(m=>!m[2].includes(' hidden')).map(m=>m[1]),art.slice(0,4).map(t=>t.id))
     assert.deepEqual(links.filter(m=>m[2].includes(' data-extra hidden')).map(m=>m[1]),art.slice(4).map(t=>t.id))
     assert.doesNotMatch(videosHtml(art.slice(0,4),lang),/data-extra/)
+  }
+})
+
+test('Loverboy conserva sus titulares y el archivo por fecha sin reordenar Spotify',()=>{
+  const {tracks}=JSON.parse(html.match(/<script id="catalog" type="application\/json">(.*?)<\/script>/)[1])
+  const stories=JSON.parse(html.match(/<script id="editorial" type="application\/json">(.*?)<\/script>/)[1])
+  const order=['FACE CARD','APARTMENT','BVLGARI','MI KYLOO','PRINCEXXXA 2.0','GENESSYS','LA YZ','DESAPERCY','STARBOY']
+  for(const lang of ['es','en']){
+    const list=paperTracks(tracks,stories[lang])
+    assert.deepEqual(list.map(t=>t.title),order)
+    assert.ok(list.every(t=>stories[lang][t.title].length>1))
+    assert.equal(tracks[0].title,'MI KYLOO')
+    assert.equal(tracks[3].title,'PRINCEXXXA 2.0')
   }
 })
 

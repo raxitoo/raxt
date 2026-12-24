@@ -458,7 +458,7 @@ placeMenu.onchange=e=>showPlace(e.target.value)
 atlas.addEventListener('click',e=>{let target=e.target.closest('[data-zone]');if(target)showPlace(target.dataset.zone)})
 function renderPaper(){
   const issue=stories[lang], [heading,...profile]=issue.RAXT
-  const list=cat.tracks.filter(t=>issue[t.title])
+  const list=paperTracks(cat.tracks,issue)
   const group=arr=>arr.map(t=>'<p>'+escapeHTML(t)+'</p>').join('')
   const teaser=list.slice(0,3).map((t,i)=>'<button data-article="'+i+'"><span><b>'+escapeHTML(t.title)+'</b><strong>'+escapeHTML(issue[t.title][0])+'</strong></span><img src="'+escapeHTML(t.cover)+'" alt=""></button>').join('')
   const articles=list.map((t,i)=>{
