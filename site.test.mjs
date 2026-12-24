@@ -2,10 +2,53 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
 import {videosHtml,paperTracks} from './render.mjs'
+import {occasionAt,santaLaugh} from './season.mjs'
+import {runInNewContext} from 'node:vm'
 const read=path=>readFileSync('dist/'+path,'utf8')
 const html=read('index.html')
 const profile=read('artista/index.html')
 const canonical=doc=>doc.match(/rel="canonical" href="([^"]+)"/)?.[1]
+
+test('El pie omite el acceso al perfil en ambos idiomas',()=>{
+  const footer=html.match(/<footer>([\s\S]*?)<\/footer>/)[1]
+  assert.doesNotMatch(footer,/Artist profile|Perfil de RAXT|\/artista\//i)
+  assert.match(footer,/Loverboy FM/)
+})
+
+test('Los saludos solo duran el 24 de diciembre y el primero de enero en Colombia',()=>{
+  for(const [day,expected] of [['2026-12-24','christmas'],['2027-01-01','newYear']]){
+    const at=Date.parse(day+'T05:00:00Z')
+    assert.equal(occasionAt(at-1).name,undefined)
+    assert.deepEqual(occasionAt(at),{name:expected,next:at+86400000})
+    assert.equal(occasionAt(at+86399999).name,expected)
+    assert.equal(occasionAt(at+86400000).name,undefined)
+  }
+  assert.equal(occasionAt(Date.parse('2027-12-24T18:00Z')).name,undefined)
+  assert.ok(existsSync('dist/assets/santa.mp3'))
+})
+
+test('El audio intenta arrancar solo y, si se bloquea, suena con el primer gesto sin repetirse',async()=>{
+  for(const blocked of [false,true]){
+    const document=new EventTarget()
+    let attempts=0,paused=false
+    class Audio {
+      paused=true
+      async play(){
+        attempts++
+        if(blocked&&attempts===1)throw {name:'NotAllowedError'}
+        this.paused=false
+      }
+      pause(){paused=true}
+    }
+    const stop=runInNewContext('('+santaLaugh.toString()+')()',{document,Audio})
+    await new Promise(resolve=>setImmediate(resolve))
+    assert.equal(attempts,1)
+    for(const type of ['touchend','click','keydown'])document.dispatchEvent(new Event(type))
+    assert.equal(attempts,blocked?2:1)
+    stop(true)
+    assert.ok(paused)
+  }
+})
 
 test('La pestaña, la vista previa y el nombre del sitio solo dicen RAXT',()=>{
   for(const page of [html,profile]){

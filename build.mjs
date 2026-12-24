@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import * as render from './render.mjs'
+import * as season from './season.mjs'
 const read=f=>fs.readFileSync(f,'utf8')
 const data=JSON.parse(read('public/catalog.json')),geo=JSON.parse(read('public/map.json'))
 const {links,tracks,videos}=data
@@ -27,11 +28,11 @@ ICONS:[4,3,5,1,0,2].map(i=>{const [k,v]=Object.entries(links)[i];return '<a href
 STRIP:('<div>'+('<span>Putumayo &nbsp; ✦ &nbsp; RAXT &nbsp; ✦ &nbsp; Loverboy &nbsp; ✦ &nbsp; La Nueva Gerencia &nbsp; ✦ &nbsp; </span>').repeat(4)+'</div>').repeat(2),
 DISCS:Array.from({length:7},(_,i)=>packageLP(i)).join(''),
 DATA:json(data),GEO:json(geo),STORIES:json({es:JSON.parse(read('public/chronicles.json')),en:JSON.parse(read('public/chronicles.en.json'))}),
-JS:Object.values(render).map(f=>f.toString()).join('\n')+'\n'+read('site.js')
+JS:[...Object.values(render),...Object.values(season)].map(f=>f.toString()).join('\n')+'\n'+read('site.js')
 }
 let html=tpl.replace(/__([A-Z]+)__/g,(_,k)=>{if(!(k in parts))throw Error(k);return parts[k]})
 fs.writeFileSync('public/index.html',html)
 if(process.argv.includes('--standalone')){
-  const embedded=html.replace('<body class="locked">','<body class="locked" data-standalone>').replace(/assets\/[a-zA-Z0-9_-]+\.(ttf|jpg|png|webp|svg)/g,(file,ext)=>'data:'+({svg:'image/svg+xml',ttf:'font/ttf',jpg:'image/jpeg',png:'image/png',webp:'image/webp'}[ext])+';base64,'+fs.readFileSync('public/'+file).toString('base64'))
+  const embedded=html.replace('<body class="locked">','<body class="locked" data-standalone>').replace(/assets\/[a-zA-Z0-9_-]+\.(ttf|jpg|png|webp|svg|mp3)/g,(file,ext)=>'data:'+({svg:'image/svg+xml',ttf:'font/ttf',jpg:'image/jpeg',png:'image/png',webp:'image/webp',mp3:'audio/mpeg'}[ext])+';base64,'+fs.readFileSync('public/'+file).toString('base64'))
   fs.writeFileSync('../RAXT-v6.html',embedded)
 }

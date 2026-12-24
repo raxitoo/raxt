@@ -460,6 +460,18 @@ nav{left:50%;gap:clamp(18px,2.8vw,58px)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#albums{scroll-snap-type:none}}
 .dusk{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none;z-index:3}
 #welcome.fading>*{visibility:hidden}#welcome.fading{pointer-events:none;will-change:opacity}
+.occasion,.occasion canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.occasion{transition:opacity .35s}
+#welcome.opening .occasion{opacity:0}
+.greeting{position:absolute;inset:calc(50% + min(26.5vw,22svh,255px) + 2.5svh) 0 auto;text-align:center;filter:drop-shadow(0 2px 8px #010413);animation:glowIn .85s cubic-bezier(.17,.87,.33,1) both}
+.greeting strong{display:inline-block;color:#ffda75;background:linear-gradient(#fff9ed 5%,#ffe19a 43%,#edb43c 77%,#fff1be);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font:400 min(11vw,7.8svh,86px)/1.15 Tinta,Georgia,serif;letter-spacing:-.028em;padding:.05em .15em}
+.greeting span{display:flex;align-items:center;justify-content:center;gap:1.1em;color:#fff4d8;margin-top:.5em;font:700 clamp(10px,min(2.7vw,1.66svh),17px)/1.35 Archivo,sans-serif;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase}
+.greeting span:before,.greeting span:after{content:"";width:3.5em;height:1px;background:linear-gradient(90deg,transparent,#ffcf6f)}
+.greeting span:after{transform:rotate(180deg)}
+.newYear .greeting span{font-size:clamp(15px,min(4.8vw,3.1svh),32px);margin-top:.2em}
+@media(max-width:720px){.greeting{top:calc(50% + min(34vw,23.5svh) + 2.5svh)}}
+@media(max-height:420px){.greeting{top:74%;font-size:6svh}.greeting span{margin-top:.15em}}
+@keyframes glowIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 .opening .jewel{transition:none}
 .opening .dusk{will-change:opacity}
 header.away:not(:has(.expanded,:focus-visible)){transform:translate3d(0,-105%,0);pointer-events:none}

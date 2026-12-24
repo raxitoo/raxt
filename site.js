@@ -24,7 +24,7 @@ function drawFoil(){
 }
 const clamp=x=>Math.min(1,Math.max(0,x)),smooth=p=>p*p*(3-2*p)
 const segment=(t,start,duration)=>smooth(clamp((t-start)/duration))
-let running=false,fade
+let running=false,fade,stopCelebration
 function velvet(w,h,d){
   const cloth=$('#velvet'),c=cloth.getContext('2d',{alpha:false})
   const realW=cloth.width=Math.round(w*d),realH=cloth.height=Math.round(h*d)
@@ -84,6 +84,7 @@ function resize(){
 }
 function iosIntro(active){window.webkit?.messageHandlers?.intro?.postMessage(active)}
 function enter(instant=false){
+  stopCelebration?.()
   running=false;cancelAnimationFrame(fade)
   function clearWelcome(){
     intro.hidden=true
@@ -615,7 +616,10 @@ if(entry||fromHash||location.hash==='#periodico'){
     if(location.hash==='#'+fromHash.id)fromHash.scrollIntoView({behavior:'instant'})
   }))
   if(entry==='periodico'||location.hash==='#periodico')$('.gazette').click()
-}else resize()
+}else{
+  resize()
+  stopCelebration=celebrate(intro,lang,motion)
+}
 ready(!preview&&newsletter.url&&newsletter.key)
 if(!live&&newsletter.signup&&new URL(newsletter.signup).origin!==location.origin){
   subscription.hidden=true
