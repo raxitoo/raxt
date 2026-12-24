@@ -8,7 +8,7 @@ La aplicación `raxt` se compila desde la raíz de la rama `main`. El archivo `a
 
 El dominio de producción es [raxt.amplify.app](https://raxt.amplify.app). Al conectar un dominio propio, define `SITE_URL` con el nuevo origen HTTPS y vuelve a desplegar. Se actualizan los enlaces canónicos, los datos del artista, las vistas previas y el mapa del sitio.
 
-Para mostrar la calle en Contacto, define `STUDIO_ADDRESS` en las variables de entorno de producción y vuelve a desplegar. El valor se publica en el sitio. Sin esta variable se muestra la ciudad con el aviso de cita previa.
+Contacto muestra el formulario de suscripción en español e inglés. La dirección del estudio queda fuera de la web.
 
 ## Desarrollo
 

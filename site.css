@@ -26,6 +26,7 @@ body.locked #site{visibility:hidden}#welcome.opening{cursor:progress}
 #welcome:not(.opening) #unlock:is(:hover,:focus-visible)+.jewel{transform:scale(1.035);filter:drop-shadow(0 18px 20px #000b) brightness(1.08)}
 #welcome:not(.opening) #unlock:active+.jewel{transform:scale(.97);transition-duration:.09s}
 .opening #unlock{pointer-events:none}.opening .jewel{filter:none}
+.threads{position:absolute;pointer-events:none}
 .expansion{position:absolute;opacity:0;width:min(70vw,100svh);height:auto;aspect-ratio:1000/630;transform-origin:50% 50%;overflow:visible}
 #site{overflow:clip}
 header,nav,.social,.title,.subheading,.toolbar,.mapnav,.row,.paperline,.chapterTop,.chapterButtons,footer,#social{display:flex;align-items:center;gap:1.25rem}
@@ -62,38 +63,35 @@ h1{font-size:min(31.7vw,41svh);line-height:.76;text-align:center;transform:scale
 /* Loverboy FM */
 nav a{white-space:nowrap}
 #loverboy{
-  --digit:min(17.2vw,30svh);
+  --digit:min(21.8vw,39svh);
   position:relative;isolation:isolate;overflow:hidden;background:#080808;
   display:grid;justify-items:center;align-content:center;grid-template-columns:100%;
   min-height:calc(100vh - var(--bar));min-height:calc(100dvh - var(--bar));
-  padding:5svh var(--edge) 8svh;gap:clamp(22px,10svh,10vw);
+  padding:6svh 2.5vw;gap:clamp(18px,4svh,4vw);
   border-bottom:1px solid var(--line)
 }
 #loverboy:before,#loverboy:after{content:"";position:absolute;inset:0;z-index:-1}
 #loverboy:before{background:url(assets/cabina.webp) 50% 41%/cover;filter:grayscale(1) contrast(1.1);opacity:.66}
 #loverboy:after{background:linear-gradient(#05050570,#05050520 28%,#05050564 63%,#050505ea),radial-gradient(ellipse,#05050500 38%,#05050578)}
-#fmTitle{font-size:min(13.2vw,21svh);margin:0;color:var(--gold);white-space:nowrap;text-align:center}
+#fmTitle{font-size:clamp(22px,min(3.3vw,5.6svh),64px);margin:0;color:var(--gold);white-space:nowrap;text-align:center;letter-spacing:.015em}
 #countdown{
-  width:min(100%,166svh);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  width:min(100%,170svh);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   text-align:center;font-variant-numeric:tabular-nums
 }
 #countdown div{position:relative;min-width:0;font-size:var(--digit)}
-#countdown b{display:block;line-height:.85;font-weight:900;font-stretch:70%;letter-spacing:-.035em;padding-right:.035em}
-#countdown span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;display:block;margin-top:1.45em;font-size:clamp(10px,min(1.05vw,2svh),28px);font-weight:700;text-transform:uppercase;line-height:1.25;letter-spacing:.18em;padding-left:.18em}
-#countdown div+div:before{content:"";position:absolute;left:0;transform:translateX(-50%);top:.255em;width:.078em;aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 .258em var(--gold)}
+#countdown b{display:block;line-height:.85;font-weight:900;font-stretch:68%;font-variation-settings:"wght" 900,"wdth" 68;letter-spacing:.003em;text-indent:.003em;-webkit-text-stroke:.022em currentColor}
+#countdown span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#countdown div+div:before{content:"";position:absolute;left:0;transform:translateX(-50%);top:.255em;width:.067em;aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 .258em var(--gold)}
 @media(max-aspect-ratio:9/10){
-  #loverboy{--digit:min(32vw,18.5svh);gap:8svh;padding-block:5svh 10svh}
+  #loverboy{--digit:min(42vw,28svh);gap:4.5svh;padding-block:5svh}
   #loverboy:before{background-position:50% 42%}
-  #fmTitle{font-size:15.5vw}
-  #countdown{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6svh;width:min(100%,54svh)}
+  #fmTitle{font-size:clamp(22px,6.7vw,40px)}
+  #countdown{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2svh;width:min(100%,64svh)}
   #countdown div:nth-child(3):before{content:none}
-  #countdown span{font-size:clamp(10px,2.6vw,1.6svh);margin-top:1.15em}
 }
 @media(max-height:520px) and (orientation:landscape){
-  #loverboy{--digit:min(16vw,26svh);gap:7svh;padding-block:3svh 7svh}
-  #fmTitle{font-size:min(14vw,17svh)}
-  #countdown{width:min(85%,146svh)}
-  #countdown span{font-size:clamp(8px,2.35svh,11px);margin-top:1em;letter-spacing:.12em}
+  #loverboy{--digit:min(21vw,36svh);gap:5svh;padding-block:4svh}
+  #countdown{width:min(100%,160svh)}
 }
 .marquee{display:flex;overflow:hidden;background:var(--gold);color:#000;font-size:clamp(13px,1.15vw,24px);font-stretch:88%;line-height:2.5;white-space:pre;text-transform:uppercase;font-weight:900}
 .marquee div{flex:none;animation:roll 52s linear infinite}
@@ -169,14 +167,13 @@ i{font-style:normal}
 .gallery button:hover img{transform:scale(1.045)}
 #contacto{text-align:center;padding:10vw var(--edge)}#contacto h2{font-size:clamp(105px,16vw,320px)}
 #contacto h2 span{display:block;font-size:.52em;font-weight:300;letter-spacing:-.05em;margin-bottom:.06em}
-.studio{display:grid;gap:.3rem;margin:2rem auto 1.3rem;font-style:normal}
-.studio strong{font-weight:850;text-transform:uppercase;color:var(--gold)}
-.studio span:last-child{font-size:.88rem;color:#ccc}
 .footerLinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1.45rem;text-transform:uppercase;font-size:.8rem;font-weight:800}
 #subscribe{width:min(610px,100%);margin:2rem auto}
 #contacto p,.row,label,output{font-size:.88rem}
 .row{gap:0;margin:1.2rem 0 .75rem}.row button,.gold{display:inline-block;background:var(--gold);color:black;font-weight:850;padding:1.25rem 2.4rem}
-.row input{min-width:0;flex:1;border:1px solid #fff5;padding:1.1rem;align-self:stretch}
+.row input{min-width:0;flex:1;border:1px solid #fff5;padding:1.1rem;align-self:stretch;font-size:1rem;border-radius:0}
+#subscribe label{display:flex;align-items:center;justify-content:center;gap:.6rem;cursor:pointer;font-size:.875rem}
+#subscribe input[type=checkbox]{width:1rem;height:1rem;flex-shrink:0}
 input[type=checkbox]{accent-color:var(--gold)}label,output{display:block;font-size:.8rem;color:#bbb}output{margin-top:1rem}
 footer{flex-direction:column;border-top:1px solid var(--line);padding:3rem var(--edge) 6rem;text-align:center;gap:.6rem}
 footer small{color:#aaa;font-size:.77rem}#social{flex-wrap:wrap;justify-content:center;margin-bottom:.8rem;gap:1rem;font-size:.9rem}
@@ -349,7 +346,8 @@ nav{left:50%;gap:clamp(18px,2.8vw,58px)}
 .lp figcaption{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:clamp(18px,1.9vw,52px);margin-top:1rem}
 .lp figcaption small{display:flex;align-items:center;gap:.42em;font:600 clamp(10px,.78vw,15px) Archivo;letter-spacing:.06em;color:#ccc}
 .lp figcaption svg{width:1.35em}
-#moreLPs{display:grid;place-items:center;width:clamp(50px,4vw,75px);aspect-ratio:1;margin:clamp(30px,3.35vw,64px) auto 0;color:var(--gold);border:1px solid currentColor;border-radius:50%;font-size:clamp(30px,2.4vw,44px);line-height:1;font-weight:420;overflow-anchor:none;transition:background .25s,color .25s}
+#moreLPs{position:relative;display:grid;place-items:center;width:34px;aspect-ratio:1;margin:clamp(30px,3.35vw,64px) auto 0;color:var(--gold);border:1px solid currentColor;border-radius:50%;font-size:21px;line-height:1;font-weight:450;overflow-anchor:none;transition:background .25s,color .25s}
+#moreLPs::after{content:"";position:absolute;inset:-7px}
 #moreLPs:is(:hover,:focus-visible){background:var(--gold);color:#050505;border-color:var(--gold)}
 #vinyls .lp:nth-child(n+5):not([hidden]){animation:rise .45s ease-out both}
 /* Loverboy · edición continua */

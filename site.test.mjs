@@ -1,11 +1,26 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
-import {escapeHTML} from './render.mjs'
 const read=path=>readFileSync('dist/'+path,'utf8')
 const html=read('index.html')
 const profile=read('artista/index.html')
 const canonical=doc=>doc.match(/rel="canonical" href="([^"]+)"/)?.[1]
+
+test('La pestaña, la vista previa y el nombre del sitio solo dicen RAXT',()=>{
+  for(const page of [html,profile]){
+    assert.equal(page.match(/<title>(.*?)<\/title>/)?.[1],'RAXT')
+    assert.match(page,/<meta property="og:title" content="RAXT">/)
+    const metadata=JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+    assert.equal(metadata['@graph'].find(node=>node['@type']==='WebSite').name,'RAXT')
+  }
+})
+test('El contador precede a la firma y el origen conserva sus tres botones sin numeración',()=>{
+  const fm=html.match(/<section id="loverboy"[^>]*>([\s\S]*?)<\/section>/)[1]
+  assert.match(fm,/id="countdown"[\s\S]*<h2 id="fmTitle">Loverboy FM<\/h2>/)
+  assert.equal(fm.match(/<b>00<\/b>/g)?.length,4)
+  assert.doesNotMatch(html,/id="counter"|#counter\b|01 \/ 03/)
+  assert.equal(html.match(/<button data-step="/g)?.length,3)
+})
 
 test('Enlaces y mapa del sitio para el dominio del despliegue',()=>{
   const root=canonical(html)
@@ -15,18 +30,20 @@ test('Enlaces y mapa del sitio para el dominio del despliegue',()=>{
   assert.ok(read('sitemap.xml').includes('<loc>'+root+'artista/</loc>'))
   assert.ok(read('robots.txt').includes('Sitemap: '+root+'sitemap.xml'))
 })
+test('La portada muestra solo el título y Música conserva los créditos',()=>{
+  const link=html.match(/<a id="spotlight"[^>]*>[\s\S]*?<\/a>/)[0]
+  assert.match(link,/href="https:\/\/open\.spotify\.com\/track\//)
+  assert.match(link,/<strong>MI KYLOO<\/strong>/)
+  assert.match(html,/<p id="currentSong">MI KYLOO · RAXT<\/p>/)
+})
 test('Portada, música, temporizador y vinilos',()=>{
-  assert.match(html,/MI KYLOO · RAXT/i)
   assert.match(profile,/MI KYLOO/i)
   assert.ok(html.includes('deezer.com/mx/artist/135289292'))
   assert.match(html,/id="countdown" data-deadline="2027-03-19T19:00:00-04:00"/)
   assert.equal(html.match(/<figure class="lp">/g)?.length,4)
   assert.equal(html.match(/<figure class="lp" hidden>/g)?.length,3)
+  assert.doesNotMatch(html,/Vinilos \/ Serie de 7|Vinyl \/ Series of 7/i)
   assert.match(html,/data-static/)
-  assert.match(html,/id="subscribe" hidden/)
-  assert.ok(!html.includes('__STUDIO__'))
-  assert.match(html,/Solo con cita previa/)
-  assert.ok(!profile.includes('class="studio"'))
 })
 test('Imágenes y tipografías incluidas en el despliegue',()=>{
   const assets=new Set([...html.matchAll(/assets\/[a-zA-Z0-9_-]+\.(?:ttf|jpg|png|webp)/g)].map(m=>m[0]))
@@ -42,8 +59,11 @@ test('El dominio oficial se usa en las dos páginas y en las vistas previas',()=
     assert.ok(page.includes('property="og:url" content="'+canonical(page)+'"'))
   }
 })
-test('La dirección del estudio es configurable y solo aparece en Contacto',()=>{
-  const place=escapeHTML(process.env.STUDIO_ADDRESS?.trim() || 'Orlando, FL')
-  assert.ok(html.includes('<span>'+place+'</span>'))
-  assert.ok(!profile.includes('<span>'+place+'</span>'))
+test('Contacto contiene la suscripción con consentimiento y omite la ubicación del estudio',()=>{
+  const contact=html.match(/<section id="contacto"[^>]*>([\s\S]*?)<\/section>/)[1]
+  assert.match(contact,/<form id="subscribe" method="post">/)
+  assert.match(contact,/type="email"[^>]*required/)
+  assert.match(contact,/type="checkbox" required/)
+  assert.match(contact,/>Suscribirme<\/button>/)
+  for(const doc of [html,profile])assert.doesNotMatch(doc,/class="studio"|__STUDIO__|cita previa|appointment only/i)
 })

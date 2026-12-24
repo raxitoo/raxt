@@ -7,13 +7,15 @@ const base=url.origin+'/', artist=base+'artista/', photo=base+'assets/libro.webp
 const read=f=>readFileSync('public/'+f,'utf8')
 const catalog=JSON.parse(read('catalog.json'))
 const featured=featuredRelease(catalog)
-const headline='RAXT · Música, videos y biografía oficial'
+const headline='RAXT'
 const description='RAXT, también conocido como Loverboy, es un artista, compositor y productor de San Pedro, Putumayo. Escucha Mi Kyloo, mira los videos y lee su historia.'
 const person={'@type':'Person','@id':base+'#raxt',name:'RAXT',alternateName:['Loverboy','H Luis Enriquez Narvaez'],url:base,image:photo,description,jobTitle:'Artista, compositor y productor',homeLocation:{'@type':'Place',name:'San Pedro, Colón, Putumayo, Colombia'},sameAs:Object.values(catalog.links)}
 function meta(href,title){
  const page={'@type':href===artist?'ProfilePage':'WebPage',url:href,name:title,description,inLanguage:'es-CO',mainEntity:person}
  const song={'@type':'MusicRecording',name:featured.title,url:featured.url,image:base+featured.cover,byArtist:{'@id':person['@id']}}
- const graph={'@context':'https://schema.org','@graph':[page,song]}
+ const website={'@type':'WebSite','@id':base+'#website',url:base,name:headline}
+ page.isPartOf={'@id':website['@id']}
+ const graph={'@context':'https://schema.org','@graph':[website,page,song]}
  return '<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="'+href+'"><meta property="og:url" content="'+href+'"><meta property="og:image" content="'+photo+'"><meta property="og:description" content="'+description+'"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>'
 }
 rmSync('dist',{recursive:true,force:true})
@@ -22,14 +24,12 @@ cpSync('public/assets','dist/assets',{recursive:true})
 const html=read('index.html')
   .replace(/<script type="application\/ld\+json">.*?<\/script>/,()=>meta(base,headline))
   .replace('<body class="locked">','<body class="locked" data-static>')
-  .replace('<form id="subscribe">','<form id="subscribe" hidden>')
   .replace('<div class="footerLinks">','<div class="footerLinks"><a href="/artista/" data-en="Artist profile">Perfil de RAXT</a>')
-  .replace('<title>RAXT — San Pedro, Putumayo</title>','<title>'+headline+'</title>')
 writeFileSync('dist/index.html',html)
 const profile=html.match(/<section id="bio"[^>]*>([\s\S]*?)<button/)[1].replace('class="reveal"','class="lead"')
 const releases=[featured,...catalog.tracks.filter(t=>t!==featured)].map(t=>'<li>'+ext(t.url,t.title)+'<span>'+escapeHTML(t.artists.join(' · '))+'</span></li>').join('')
 const links=Object.entries(catalog.links).map(([name,href])=>ext(href,name)).join(' ')
-const title='RAXT, Loverboy de San Pedro, Putumayo · Perfil oficial'
+const title=headline
 writeFileSync('dist/artista/index.html',`<!doctype html>
 <html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}"><meta property="og:title" content="${title}">${meta(artist,title)}

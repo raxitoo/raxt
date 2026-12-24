@@ -88,7 +88,7 @@ function enter(instant=false){
   function clearWelcome(){
     intro.hidden=true
     $('#stars').replaceChildren()
-    for(const canvas of [mapShape,$('#velvet')])canvas.width=canvas.height=1
+    for(const canvas of [mapShape,$('#velvet'),$('.threads')])canvas.width=canvas.height=1
   }
   site.inert=false;body.classList.remove('locked')
   if(instant||motion.matches)clearWelcome()
@@ -106,13 +106,76 @@ function enter(instant=false){
   if(!instant||document.activeElement===unlock)$('.logo').focus({preventScroll:true})
   fitTitle();updateScroll();site.dataset.active='true';iosIntro(false)
 }
+// The two ends of each strand move with the crack and the real department outline.
+// Positions on the map use the same 1000 × 630 coordinates as drawFoil.
+function moltenGold(width,size){
+  const layer=$('.threads'),ctx=layer.getContext('2d')
+  const w=Math.min(innerWidth,1.5*width),h=Math.max(size*.89,width*.55)
+  const d=Math.min(2,devicePixelRatio||1,Math.sqrt(1250000/(w*h)))
+  layer.width=Math.ceil(w*d);layer.height=Math.ceil(h*d)
+  layer.style.width=w+'px';layer.style.height=h+'px'
+  ctx.setTransform(d,0,0,d,w*d/2,h*d/2)
+  // Map anchor, height in the split jewel, radius, release time and sag.
+  const bonds=[
+    [140,146,-.224,.042,830,-.028], [89,228,-.086,.083,1000,.02],
+    [128,332,.075,.036,920,.052], [210,351,.176,.018,735,.042],
+    [681,400,-.238,.025,795,-.045], [746,449,-.095,.065,935,-.025],
+    [832,522,.026,.049,1040,.03], [768,516,.158,.023,860,.05]
+  ]
+  function ribbon(x,y,dx,dy,root,tip,sag,waist){
+    const length=Math.hypot(dx,dy)
+    if(length<1||root<.3)return
+    ctx.save()
+    ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx))
+    const r=Math.max(root,tip)
+    const gold=ctx.createLinearGradient(0,-r+sag*.55,0,r+sag*.55)
+    gold.addColorStop(0,'#ad5b07');gold.addColorStop(.28,'#ffca37')
+    gold.addColorStop(.46,'#fff6b0');gold.addColorStop(.6,'#ffc31b')
+    gold.addColorStop(1,'#ac5407')
+    const a=length*.22,b=length*.78,m=length*.5
+    ctx.beginPath()
+    ctx.moveTo(0,-root)
+    ctx.bezierCurveTo(a,-root*.16,a,sag-waist,m,sag-waist)
+    ctx.bezierCurveTo(b,sag-waist,b,-tip*.18,length,-tip)
+    ctx.quadraticCurveTo(length+tip*1.6,0,length,tip)
+    ctx.bezierCurveTo(b,tip*.18,b,sag+waist,m,sag+waist)
+    ctx.bezierCurveTo(a,sag+waist,a,root*.16,0,root)
+    ctx.closePath()
+    ctx.fillStyle=gold;ctx.fill()
+    ctx.lineWidth=.65;ctx.strokeStyle='#fff2a98c';ctx.stroke()
+    ctx.restore()
+  }
+  return (t,gap,sx,sy,shear,dy,p)=>{
+    if(layer.hidden)return
+    ctx.clearRect(-w/2,-h/2,w+1,h+1)
+    if(t>=1290){layer.hidden=true;layer.width=layer.height=1;return}
+    for(const [u,v,edge,radius,cut,bend] of bonds){
+      const side=u<500?-1:1
+      const x=(u-500)*width*sx/1000,y=((v-315)*sy+(u-500)*shear)*width/1000+dy
+      const endX=side*(gap+size*.086),endY=edge*size
+      const dx=endX-x,delta=endY-y,root=size*radius
+      const pull=segment(t,110,cut-110),sag=size*bend*p
+      if(t<cut){
+        ribbon(x,y,dx,delta,root,root*1.18,sag,root*(.65-.62*pull))
+      }else{
+        // Once the neck breaks, the two tips curl back into their own surfaces.
+        const back=1-clamp((t-cut)/245)
+        if(!back)continue
+        const k=back*back/2,tip=root*.19*back*(1-back**5)
+        ribbon(x,y,k*dx,k*delta+sag*back,root*back,tip,sag*k*.4,root*back*.09)
+        ribbon(endX,endY,-k*dx,-k*delta+sag*back,root*back,tip,-sag*k*.4,root*back*.09)
+      }
+    }
+  }
+}
 // Each position is derived from elapsed time, including on 60 Hz and 120 Hz displays.
 function openLock(){
   if(motion.matches)return enter(true)
   if(running)return
   running=true
   const width=mapShape.clientWidth,height=mapShape.clientHeight
-  const reach=innerWidth/2+$('.locket').clientWidth*.7,maxScale=Math.log(18*Math.max(1,innerHeight/width))
+  const size=$('.locket').clientWidth,reach=innerWidth/2+size*.65
+  const threads=moltenGold(width,size),maxScale=Math.log(18*Math.max(1,innerHeight/width))
   // Cache a single opaque backdrop before moving the two halves.
   const cloth=$('#velvet').getContext('2d'),sky=$('#stars')
   cloth.save()
@@ -125,19 +188,23 @@ function openLock(){
   intro.classList.add('opening')
   function stretch(now){
     if(!running)return
-    const t=now-start,p=segment(t,45,900),release=segment(t,830,440),zoom=segment(t,1180,900)
-    const angle=43*p+38*release,separation=.453*width*p+reach*release
-    if(t<1350){
-      left.style.transform='translate3d(-'+separation+'px,0,0) rotateY('+angle+'deg)'
-      right.style.transform='translate3d('+separation+'px,0,0) rotateY(-'+angle+'deg)'
+    const t=now-start,p=segment(t,70,1030),release=segment(t,1010,540),zoom=segment(t,1870,910)
+    const angle=31*p+49*release,separation=.42*width*p+reach*release
+    if(t<1600){
+      const pulse=1-.055*Math.sin(Math.PI*clamp(t/220))
+      left.style.transform='translate3d(-'+separation+'px,0,0) rotateY('+angle+'deg) scale('+pulse+')'
+      right.style.transform='translate3d('+separation+'px,0,0) rotateY(-'+angle+'deg) scale('+pulse+')'
     }
-    left.style.opacity=right.style.opacity=1-segment(t,970,300)
-    const sy=(.23+.77*p)*segment(t,45,210),tilt=(1-segment(t,620,600))*sy
+    left.style.opacity=right.style.opacity=1-segment(t,1100,395)
+    const unfurl=segment(t,875,670),settle=segment(t,1545,235)
+    const sx=.53*p+.50*unfurl-.03*settle,sy=.54*p+.49*unfurl-.03*settle
+    const shear=-.34*(1-unfurl)*sy,dy=-.071*size*(1-unfurl)
+    threads(t,separation,sx,sy,shear,dy,p)
     const scale=Math.exp(maxScale*zoom)
-    mapShape.style.transform='translate3d('+(width*.21*zoom*scale)+'px,'+(height*(.05*zoom*scale-.15*tilt))+'px,0) scale('+scale+') matrix('+p+','+(-.307*tilt)+',0,'+sy+',0,0)'
-    mapShape.style.opacity=segment(t,65,130)
-    dusk.style.opacity=segment(t,1360,690)
-    if(t<2080)requestAnimationFrame(stretch)
+    mapShape.style.transform='translate3d('+(width*.21*zoom*scale)+'px,'+(height*.05*zoom*scale+dy)+'px,0) scale('+scale+') matrix('+sx+','+shear+',0,'+sy+',0,0)'
+    mapShape.style.opacity=segment(t,80,145)
+    dusk.style.opacity=segment(t,2050,695)
+    if(t<2780)requestAnimationFrame(stretch)
     else enter()
   }
   requestAnimationFrame(stretch)
@@ -198,7 +265,6 @@ function setChapter(i){
   current=i
   document.querySelectorAll("[data-step]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.step===i)))
   for(const group of ['.detail','.panel'])document.querySelectorAll(group).forEach((el,index)=>el.hidden=i!==index)
-  $('#counter').textContent='0'+(i+1)+' / 03'
   $('.progress span').style.width=(i+1)*100/3+'%'
 }
 function distance(){return chapters.clientHeight-$('.pinned').clientHeight}
@@ -412,7 +478,8 @@ function update(data){
   const latest=featuredRelease(cat)
   if(latest){
     const text=latest.title+' · '+latest.artists.join(', ')
-    $('#currentSong').textContent=text;$('#spotlight strong').textContent=text
+    $('#currentSong').textContent=text
+    $('#spotlight strong').textContent=latest.title
     $('#spotlight').href=$('.bigRecord').href=latest.url
     $('.bigRecord img').src=latest.cover;$('.bigRecord img').alt=text+tr(' en Spotify',' on Spotify')
   }

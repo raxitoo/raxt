@@ -13,15 +13,14 @@ function packageLP(i){
  const hidden=i>=4?' hidden':''
  return '<figure class="lp"'+hidden+'><button type="button" class="pack" data-lp="'+number+'" aria-label="Ver vinilo '+number+'" aria-pressed="false" aria-describedby="lock'+number+'"><span class="disc"><em>loverboy</em></span><span class="sleeve"><span>Loverboy</span><i></i></span></button><figcaption>LP '+number+' <small id="lock'+number+'">'+lock+' <span data-en="Locked">Bloqueado</span></small></figcaption></figure>' 
 }
-const studio = process.env.STUDIO_ADDRESS?.trim() || "Orlando, FL"
 const parts={
-STUDIO:render.escapeHTML(studio),
 PHOTOS:render.galleryHtml(data.photos,render.artistPhotos(data.photos).slice(0,4)),
 VALLEY:'<svg viewBox="40 61 125 115" aria-hidden="true">'+['86219','86749','86755','86760'].map(code=>'<path d="'+geo.places[code].path+'"/>').join('')+'<circle cx="95.2" cy="102" r="2.8"/></svg>', 
 SEO:json({'@context':'https://schema.org','@type':'Person',name:'RAXT',alternateName:['Loverboy','H Luis Enriquez Narvaez'],jobTitle:'Artista, compositor y productor',sameAs:Object.values(links),image:'assets/libro.webp',homeLocation:{'@type':'Place',name:'San Pedro, Colón, Putumayo, Colombia'}}),
 CSS:read('site.css'),HEART:read('heart.html'),LOGO:logo,SYMBOLS:read('social.html'),SPOTIFY:links.Spotify,DEEZER:links.Deezer,APPLE:links['Apple Music'],YOUTUBE:links.YouTube,IG:links.Instagram,
 MAP:'<svg viewBox="0 0 1000 630" aria-hidden="true"><path d="'+geo.outline+'"/><circle cx="95.2" cy="102" r="17"/><path class="leader" d="M96 102L177 22H217"/><text x="230" y="36">San Pedro</text></svg>',
-FIRST:render.escapeHTML(tracks.find(t=>t.title==='STARBOY').url),LATEST:render.escapeHTML(featured.url),ART:featured.cover,FEATURED:render.escapeHTML(featured.title+' · '+featured.artists.join(', ')),
+FIRST:render.escapeHTML(tracks.find(t=>t.title==='STARBOY').url),LATEST:render.escapeHTML(featured.url),ART:featured.cover,
+SONG:render.escapeHTML(featured.title),FEATURED:render.escapeHTML(featured.title+' · '+featured.artists.join(', ')),
 TRACKS:render.tracksHtml(tracks),VIDEOS:render.videosHtml(videos),DATES:render.showHtml(data.shows),
 SOCIAL:Object.entries(links).map(([k,v])=>render.ext(v,k)).join(''),
 ICONS:[4,3,5,1,0,2].map(i=>{const [k,v]=Object.entries(links)[i];return '<a href="'+v+'" aria-label="'+k+'" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico'+i+'"/></svg></a>'}).join(''),

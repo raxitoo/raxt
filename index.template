@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="es-CO"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505">
-<title>RAXT — San Pedro, Putumayo</title>
+<title>RAXT</title>
 <meta name="description" content="RAXT, artista, compositor y productor de San Pedro, Putumayo. Escucha su música, mira sus videos y lee el periódico Loverboy.">
-<meta property="og:title" content="RAXT · Desde Putumayo"><meta property="og:type" content="website">
+<meta property="og:title" content="RAXT"><meta property="og:type" content="website">
 <script type="application/ld+json">__SEO__</script>
 <style>__CSS__</style>
 <noscript><style>#welcome,#loverboy,.openpaper,#morePhotos,#moreLPs,#subscribe,.chapters,.language,#menu,#expand{display:none}body.locked{overflow:auto}#site{visibility:visible}.vinyls .lp[hidden]{display:block!important}#bio .reveal span{color:inherit}</style></noscript>
@@ -11,6 +11,7 @@
 <body class="locked">
 <div id="welcome">
  <canvas id="velvet" aria-hidden="true"></canvas><div id="stars" aria-hidden="true"></div>
+ <canvas class="threads" width="1" height="1" aria-hidden="true"></canvas>
  <canvas width="1000" height="630" class="expansion" aria-hidden="true"></canvas>
  <div class="dusk" aria-hidden="true"></div>
  <div class="locket"><button id="unlock" type="button" aria-label="Toca la cerradura para entrar a RAXT" data-label="Tap the lock to enter RAXT"></button>__HEART__</div>
@@ -27,18 +28,18 @@ __SYMBOLS__
 <main>
 <section id="inicio">
 <div class="heroShot"><img class="portrait" src="assets/libro.webp" fetchpriority="high" alt="RAXT con corbata y un libro abierto sobre la cabeza"></div>
-<div class="coverType"><a id="spotlight" href="__LATEST__" target="_blank" rel="noopener"><span class="label"><span data-en="Featured release">Lanzamiento destacado</span></span><strong>__FEATURED__</strong></a>
+<div class="coverType"><a id="spotlight" href="__LATEST__" target="_blank" rel="noopener"><span class="label"><span data-en="Featured release">Lanzamiento destacado</span></span><strong>__SONG__</strong></a>
 <h1>RAXT</h1></div>
 </section>
 <div class="marquee" aria-hidden="true">__STRIP__</div>
 <section id="loverboy" aria-labelledby="fmTitle">
-  <h2 id="fmTitle">Loverboy FM</h2>
   <div id="countdown" data-deadline="2027-03-19T19:00:00-04:00" role="timer" aria-live="off" aria-label="Cuenta regresiva" data-label="Countdown">
     <div><b>00</b><span data-en="Days">Días</span></div>
     <div><b>00</b><span data-en="Hours">Horas</span></div>
     <div><b>00</b><span data-en="Minutes">Minutos</span></div>
     <div><b>00</b><span data-en="Seconds">Segundos</span></div>
   </div>
+  <h2 id="fmTitle">Loverboy FM</h2>
 </section>
 <section id="shows" class="block">
 <div class="title"><h2 class="showTitle">Shows <span id="showLock" role="img" aria-label="Bloqueado" data-label="Locked"><img src="assets/shows-lock.webp" alt="" width="384" height="512"></span></h2><a class="label" href="#contacto" data-en="Booking">Contrataciones</a></div>
@@ -67,7 +68,7 @@ __SYMBOLS__
 <section id="origen" class="chapters">
 <div class="split pinned">
 <div class="narrative">
-<div class="chapterTop label"><span>RAXT</span><span id="counter">01 / 03</span></div>
+<div class="chapterTop label"><span>RAXT</span></div>
 <div class="storyFrame">
 <div class="detail"><span class="label" data-en="Where it began">El origen</span><h2>San<br>Pedro</h2><p data-en="On the road from Colón to Sibundoy, in southern Colombia.">En el camino entre Colón y Sibundoy, al sur de Colombia.</p><button class="showmap readmore" data-town="sanpedro" data-en="Visit San Pedro">Visitar San Pedro</button></div>
 <div class="detail" hidden><span class="label" data-en="Sibundoy Valley">Valle de Sibundoy</span><h2>Alto<br>Putumayo</h2><p data-en="Four highland towns and the paths between them.">Cuatro pueblos de montaña y los caminos que los unen.</p><button class="showmap readmore" data-town="alto" data-en="Explore the valley">Conocer el valle</button></div>
@@ -80,7 +81,7 @@ __SYMBOLS__
 <button class="panel showmap valley" hidden data-town="alto" aria-label="Explorar el Alto Putumayo" data-label="Explore Alto Putumayo">__VALLEY__</button>
 <button hidden class="panel showmap geo" aria-label="Ver los municipios de Putumayo" data-label="View the municipalities of Putumayo">__MAP__</button>
 </div></div></section>
-<section id="tienda" class="block"><div class="title"><h2>Shop</h2><span class="label"><span data-en="Vinyl / Series of 7">Vinilos / Serie de 7</span></span></div>
+<section id="tienda" class="block"><div class="title"><h2>Shop</h2></div>
 <div class="vinyls" id="vinyls">__DISCS__</div>
 <button type="button" id="moreLPs" aria-label="Mostrar los otros tres vinilos" aria-controls="vinyls" aria-expanded="false">+</button></section>
 <section id="fotos" class="block">
@@ -90,11 +91,8 @@ __SYMBOLS__
 </section>
 <section id="contacto" class="block">
 <h2><span data-en="Follow">Sigue a</span> RAXT</h2>
-<form id="subscribe"><p data-en="Get new releases and show dates from RAXT.">Recibe los lanzamientos y las fechas de RAXT.</p><div class="row"><input type="email" name="email" maxlength="254" autocomplete="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico" data-label="Email address"><button data-en="Subscribe">Suscribirme</button></div>
-<label><input type="checkbox" required> <span data-en="I agree to receive email updates from RAXT.">Acepto recibir novedades de RAXT por correo.</span></label><output id="message" aria-live="polite"></output></form>
-<div class="studio" data-nosnippet><strong data-en="RAXT Studio">Estudio RAXT</strong>
-<span>__STUDIO__</span>
-<span data-en="By appointment only">Solo con cita previa</span></div>
+<form id="subscribe" method="post"><p data-en="Get new releases and show dates from RAXT.">Recibe los lanzamientos y las fechas de RAXT.</p><div class="row"><input type="email" name="email" maxlength="254" autocomplete="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico" data-label="Email address"><button type="submit" data-en="Subscribe" disabled>Suscribirme</button></div>
+<label><input name="consent" type="checkbox" required> <span data-en="I agree to receive email updates from RAXT.">Acepto recibir novedades de RAXT por correo.</span></label><output id="message" aria-live="polite"></output></form>
 <p><span data-en="Press and booking">Prensa y contrataciones</span> &nbsp; <a id="booking" href="__IG__" target="_blank" rel="noopener" class="underline" data-en="Message @raxt.x">Escribir a @raxt.x</a></p>
 </section>
 </main>
