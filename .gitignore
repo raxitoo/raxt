@@ -1,0 +1,12 @@
+.env
+.env.*
+node_modules/
+runtime/
+*.sqlite*
+.DS_Store
+.openai/
+dist/
+*.pem
+*.key
+*.log
+public/index.html

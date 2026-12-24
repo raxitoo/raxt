@@ -1,0 +1,397 @@
+{
+  "links": {
+    "Instagram": "https://www.instagram.com/raxt.x",
+    "YouTube": "https://www.youtube.com/channel/UCyRksRD0HXlqGtOJ_H7sKhw",
+    "TikTok": "https://www.tiktok.com/@raxt_x",
+    "Apple Music": "https://music.apple.com/us/artist/raxt/1570790527",
+    "Spotify": "https://open.spotify.com/intl-es/artist/7dfFakDQKVTpmdemi5d5hn",
+    "Deezer": "https://www.deezer.com/mx/artist/135289292"
+  },
+  "tracks": [
+    {
+      "title": "FACE CARD",
+      "artists": [
+        "RV.1",
+        "RAXT",
+        "PRESTIGE CC"
+      ],
+      "url": "https://open.spotify.com/track/2vmxnWAeTP7DDgZNaSR9MI",
+      "cover": "assets/face-card.jpg",
+      "ms": 142083,
+      "date": "2026-11-30",
+      "apple": "https://music.apple.com/us/album/face-card/6838479545?i=6838479547&uo=4"
+    },
+    {
+      "title": "APARTMENT",
+      "artists": [
+        "RAXT",
+        "RV.1"
+      ],
+      "url": "https://open.spotify.com/track/4MtncfyyA8DJEpfBWCFC5X",
+      "cover": "assets/apartment.jpg",
+      "ms": 213602,
+      "date": "2026-09-11",
+      "apple": "https://music.apple.com/us/album/apartment/6813136976?i=6813136977&uo=4"
+    },
+    {
+      "title": "BVLGARI",
+      "artists": [
+        "RAXT"
+      ],
+      "url": "https://open.spotify.com/track/7lSptbFwYCGDzshmGHlMti",
+      "cover": "assets/bvlgari.jpg",
+      "ms": 141600,
+      "date": "2026-01-13",
+      "apple": "https://music.apple.com/us/album/bvlgari/1850735807?i=1850735808&uo=4"
+    },
+    {
+      "title": "MI KYLOO",
+      "artists": [
+        "RAXT"
+      ],
+      "url": "https://open.spotify.com/track/3MlzV3nJOBXalFNT0FJsav",
+      "cover": "assets/mi-kyloo.jpg",
+      "ms": 155452,
+      "date": "2025-10-06",
+      "apple": "https://music.apple.com/us/album/mi-kyloo/1823425154?i=1823425156&uo=4"
+    },
+    {
+      "title": "GENESSYS",
+      "artists": [
+        "RAXT"
+      ],
+      "url": "https://open.spotify.com/track/1c4pvMwL6XWHE1wUAbvzxb",
+      "cover": "assets/genessys.jpg",
+      "ms": 142175,
+      "date": "2024-12-31",
+      "apple": "https://music.apple.com/us/album/genessys/1781944574?i=1781944576&uo=4"
+    },
+    {
+      "title": "LA YZ",
+      "artists": [
+        "RAXT"
+      ],
+      "url": "https://open.spotify.com/track/6UjhdrnB0A3oHiYvR4goLS",
+      "cover": "assets/la-yz.jpg",
+      "ms": 142106,
+      "date": "2024-09-26",
+      "apple": "https://music.apple.com/us/album/la-yz/1769039851?i=1769039852&uo=4"
+    },
+    {
+      "title": "DESAPERCY",
+      "artists": [
+        "RAXT"
+      ],
+      "url": "https://open.spotify.com/track/6fn0WxlxcR8Qhd2Yu00R7G",
+      "cover": "assets/desapercy.jpg",
+      "ms": 142062,
+      "date": "2024-05-08",
+      "apple": "https://music.apple.com/us/album/desapercy/1795125576?i=1795125577&uo=4"
+    },
+    {
+      "title": "STARBOY",
+      "artists": [
+        "RAXT"
+      ],
+      "url": "https://open.spotify.com/track/04QelMNrJrgLroO9UOwd2t",
+      "cover": "assets/starboy.jpg",
+      "ms": 139369,
+      "date": "2023-09-12",
+      "apple": "https://music.apple.com/us/album/starboy/1762446395?i=1762446397&uo=4"
+    }
+  ],
+  "videos": [
+    {
+      "title": "GENESSYS",
+      "id": "0ZK1awU7FK8",
+      "cover": "assets/0ZK1awU7FK8.jpg",
+      "kind": "video"
+    },
+    {
+      "title": "LA YZ",
+      "id": "mbJF7CBa9QE",
+      "cover": "assets/mbJF7CBa9QE.jpg",
+      "kind": "video"
+    },
+    {
+      "title": "DESAPERCY",
+      "id": "jJaoaM6BwXg",
+      "cover": "assets/jJaoaM6BwXg.jpg",
+      "kind": "video"
+    },
+    {
+      "title": "STARBOY",
+      "id": "x-wLQCPA6F0",
+      "cover": "assets/x-wLQCPA6F0.jpg",
+      "kind": "video"
+    },
+    {
+      "title": "FACE CARD",
+      "id": "N2kCrbrvYOI",
+      "cover": "assets/N2kCrbrvYOI.jpg",
+      "kind": "art"
+    },
+    {
+      "title": "NYC FREESTYLE",
+      "id": "lgkWmxkEOfU",
+      "cover": "assets/lgkWmxkEOfU.jpg",
+      "kind": "art"
+    },
+    {
+      "title": "APARTMENT",
+      "id": "I7JtPucuozw",
+      "cover": "assets/I7JtPucuozw.jpg",
+      "kind": "art"
+    },
+    {
+      "title": "BVLGARI",
+      "id": "LFxgiL57eLA",
+      "cover": "assets/LFxgiL57eLA.jpg",
+      "kind": "art"
+    },
+    {
+      "title": "MI KYLOO",
+      "id": "Ny55dTf_wsY",
+      "cover": "assets/Ny55dTf_wsY.jpg",
+      "kind": "art"
+    }
+  ],
+  "shows": [],
+  "photos": [
+    {
+      "id": "manos",
+      "url": "assets/manos.jpg",
+      "place": "raxt",
+      "caption": "Retrato con uñas amarillas",
+      "en": "Portrait with yellow nails",
+      "featured": true
+    },
+    {
+      "url": "assets/gorra.webp",
+      "id": "gorra",
+      "place": "raxt",
+      "caption": "Gorra negra, brazos cruzados",
+      "en": "Black cap, arms crossed",
+      "featured": true
+    },
+    {
+      "url": "assets/blanco.webp",
+      "id": "blanco",
+      "place": "raxt",
+      "caption": "Capucha blanca, mano sobre el rostro",
+      "en": "White hood, hand over face",
+      "featured": true
+    },
+    {
+      "id": "libro",
+      "url": "assets/libro.webp",
+      "place": "raxt",
+      "caption": "El libro y la corbata",
+      "en": "The book and the tie",
+      "featured": true
+    },
+    {
+      "url": "assets/ambar.webp",
+      "id": "ambar",
+      "place": "raxt",
+      "caption": "Retrato bajo la luz ámbar",
+      "en": "Portrait in amber light"
+    },
+    {
+      "url": "assets/cabina.webp",
+      "id": "cabina",
+      "place": "raxt",
+      "caption": "Frente al micrófono",
+      "en": "At the microphone"
+    },
+    {
+      "url": "assets/capucha.webp",
+      "id": "capucha",
+      "place": "raxt",
+      "caption": "Chaqueta amarilla frente al grafiti",
+      "en": "Yellow jacket against a graffiti wall"
+    },
+    {
+      "url": "assets/exterior.webp",
+      "id": "exterior",
+      "place": "raxt",
+      "caption": "Gafas blancas al aire libre",
+      "en": "White shades outdoors"
+    },
+    {
+      "url": "assets/ascensor.webp",
+      "id": "ascensor",
+      "place": "raxt",
+      "caption": "En el espejo del ascensor",
+      "en": "In the elevator mirror"
+    },
+    {
+      "url": "assets/infancia.webp",
+      "id": "infancia",
+      "place": "raxt",
+      "caption": "Infancia · La piñata",
+      "en": "Childhood · The piñata"
+    },
+    {
+      "url": "assets/recuerdo.webp",
+      "id": "recuerdo",
+      "place": "raxt",
+      "caption": "Infancia · Álbum familiar",
+      "en": "Childhood · Family album"
+    },
+    {
+      "url": "assets/ig-sep26-1.jpg",
+      "id": "ig-sep26-1",
+      "place": "raxt",
+      "caption": "Chaqueta amarilla bajo el reflector",
+      "en": "Yellow jacket in the spotlight",
+      "date": "2026-09-21",
+      "source": "https://www.instagram.com/raxt.x/p/Ddj4dxtIDmj/?img_index=1"
+    },
+    {
+      "url": "assets/ig-sep26-2.jpg",
+      "id": "ig-sep26-2",
+      "place": "raxt",
+      "caption": "Apartment en la pantalla del teléfono",
+      "en": "Apartment on the phone screen",
+      "date": "2026-09-21",
+      "source": "https://www.instagram.com/raxt.x/p/Ddj4dxtIDmj/?img_index=2"
+    },
+    {
+      "url": "assets/ig-sep26-3.jpg",
+      "id": "ig-sep26-3",
+      "place": "raxt",
+      "caption": "Retrato sobre amarillo",
+      "en": "Portrait against yellow",
+      "date": "2026-09-21",
+      "source": "https://www.instagram.com/raxt.x/p/Ddj4dxtIDmj/?img_index=3"
+    },
+    {
+      "url": "assets/ig-sep26-4.jpg",
+      "id": "ig-sep26-4",
+      "place": "raxt",
+      "caption": "Pistas de una sesión de grabación",
+      "en": "Tracks from a recording session",
+      "date": "2026-09-21",
+      "source": "https://www.instagram.com/raxt.x/p/Ddj4dxtIDmj/?img_index=4"
+    },
+    {
+      "url": "assets/ig-sep26-5.jpg",
+      "id": "ig-sep26-5",
+      "place": "raxt",
+      "caption": "Álbum familiar en blanco y negro",
+      "en": "Family album in black and white",
+      "date": "2026-09-21",
+      "source": "https://www.instagram.com/raxt.x/p/Ddj4dxtIDmj/?img_index=5"
+    },
+    {
+      "url": "assets/ig-sep26-6.jpg",
+      "id": "ig-sep26-6",
+      "place": "raxt",
+      "caption": "Junto a la puerta del carro",
+      "en": "By the car door",
+      "date": "2026-09-21",
+      "source": "https://www.instagram.com/raxt.x/p/Ddj4dxtIDmj/?img_index=6"
+    },
+    {
+      "url": "assets/ig-sep26-7.jpg",
+      "id": "ig-sep26-7",
+      "place": "raxt",
+      "caption": "Esmeraldas · Portada en pantalla",
+      "en": "Esmeraldas · Cover on screen",
+      "date": "2026-09-21",
+      "source": "https://www.instagram.com/raxt.x/p/Ddj4dxtIDmj/?img_index=7"
+    },
+    {
+      "url": "assets/ig-jun25-1.jpg",
+      "id": "ig-jun25-1",
+      "place": "raxt",
+      "caption": "Retrato en movimiento",
+      "en": "Portrait in motion",
+      "date": "2025-06-25",
+      "source": "https://www.instagram.com/raxt.x/p/DLVbF2kMGgf/?img_index=1"
+    },
+    {
+      "url": "assets/ig-jun25-2.jpg",
+      "id": "ig-jun25-2",
+      "place": "raxt",
+      "caption": "Dije del Putumayo",
+      "en": "Putumayo pendant",
+      "date": "2025-06-25",
+      "source": "https://www.instagram.com/raxt.x/p/DLVbF2kMGgf/?img_index=2"
+    },
+    {
+      "url": "assets/ig-jun25-3.jpg",
+      "id": "ig-jun25-3",
+      "place": "raxt",
+      "caption": "Foto de grupo en blanco y negro",
+      "en": "Group portrait in black and white",
+      "date": "2025-06-25",
+      "source": "https://www.instagram.com/raxt.x/p/DLVbF2kMGgf/?img_index=3"
+    },
+    {
+      "url": "assets/ig-jun25-4.jpg",
+      "id": "ig-jun25-4",
+      "place": "raxt",
+      "caption": "Sesión de estudio bajo luz azul",
+      "en": "Studio session in blue light",
+      "date": "2025-06-25",
+      "source": "https://www.instagram.com/raxt.x/p/DLVbF2kMGgf/?img_index=4"
+    },
+    {
+      "url": "assets/ig-ene25-1.jpg",
+      "id": "ig-ene25-1",
+      "place": "raxt",
+      "caption": "La esquina al caer la noche",
+      "en": "A street corner at nightfall",
+      "date": "2025-01-13",
+      "source": "https://www.instagram.com/raxt.x/p/DEy51TBO_q8/?img_index=1"
+    },
+    {
+      "url": "assets/ig-ene25-2.jpg",
+      "id": "ig-ene25-2",
+      "place": "raxt",
+      "caption": "Autorretrato bajo la lámpara",
+      "en": "Self-portrait beneath the lamp",
+      "date": "2025-01-13",
+      "source": "https://www.instagram.com/raxt.x/p/DEy51TBO_q8/?img_index=2"
+    },
+    {
+      "url": "assets/ig-ene25-3.jpg",
+      "id": "ig-ene25-3",
+      "place": "raxt",
+      "caption": "Palmeras y un mensaje en la pared",
+      "en": "Palm trees and a message on the wall",
+      "date": "2025-01-13",
+      "source": "https://www.instagram.com/raxt.x/p/DEy51TBO_q8/?img_index=3"
+    },
+    {
+      "url": "assets/ig-ene25-4.jpg",
+      "id": "ig-ene25-4",
+      "place": "raxt",
+      "caption": "El espejo de la tienda",
+      "en": "The store mirror",
+      "date": "2025-01-13",
+      "source": "https://www.instagram.com/raxt.x/p/DEy51TBO_q8/?img_index=4"
+    },
+    {
+      "url": "assets/ig-ene25-5.jpg",
+      "id": "ig-ene25-5",
+      "place": "raxt",
+      "caption": "Paso de baile sobre el piso de madera",
+      "en": "A dance step on the wooden floor",
+      "date": "2025-01-13",
+      "source": "https://www.instagram.com/raxt.x/p/DEy51TBO_q8/?img_index=5"
+    },
+    {
+      "url": "assets/ig-ene25-6.jpg",
+      "id": "ig-ene25-6",
+      "place": "raxt",
+      "caption": "Carrito de compras",
+      "en": "Shopping cart",
+      "date": "2025-01-13",
+      "source": "https://www.instagram.com/raxt.x/p/DEy51TBO_q8/?img_index=6"
+    }
+  ],
+  "featuredTrack": "MI KYLOO"
+}

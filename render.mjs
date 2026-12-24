@@ -1,0 +1,45 @@
+export function escapeHTML(value){
+  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+}
+export function ext(url,label,cls=''){
+  return '<a target="_blank" rel="noopener noreferrer" class="'+cls+'" href="'+escapeHTML(url)+'">'+escapeHTML(label)+'</a>'
+}
+export function featuredRelease(catalog){
+  return catalog.tracks.find(t=>t.title===catalog.featuredTrack) || catalog.tracks[0]
+}
+export function tracksHtml(tracks,lang="es"){
+  return tracks.map(t=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(t.url)+'"><img loading="lazy" src="'+escapeHTML(t.cover)+'" alt="'+(lang==="en"?"Cover of ":"Portada de ")+escapeHTML(t.title)+'"><strong>'+escapeHTML(t.title)+'</strong><small>'+escapeHTML(t.artists.join(' · '))+'</small></a>').join('')
+}
+export function videosHtml(videos){
+  const card=t=>'<a data-video="'+escapeHTML(t.id)+'" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+escapeHTML(t.id)+'"><img loading="lazy" src="'+escapeHTML(t.cover)+'" alt=""><span class="play" aria-hidden="true"></span><strong>'+escapeHTML(t.title)+'</strong></a>'
+  const group=(kind,label)=>{const items=videos.filter(t=>t.kind===kind);return items.length?(label?'<h3>'+label+'</h3>':'')+'<section class="'+kind+'">'+items.map(card).join('')+'</section>':''}
+  return group('video','')+group('art','Art tracks')
+}
+export function showHtml(shows,lang='es'){
+  const en=lang==='en'
+  if(!shows.length)return '<a class="event lockedShow" href="#contacto"><strong>'+(en?'Dates under lock and key':'Fechas bajo llave')+'<small>'+(en?'Get the next announcement':'Recibe el próximo anuncio')+'</small></strong><b>'+(en?'Notify me':'Avísame')+'</b></a>'
+  return shows.map(s=>{
+    const stamp=new Date(s.date+'T12:00Z')
+    const date=stamp.getUTCDate().toString().padStart(2,'0')+'<small>'+stamp.toLocaleString(en?'en-US':'es-CO',{month:'long',timeZone:'UTC'})+'</small>'
+    return '<a class="event" href="'+escapeHTML(s.url||'#contacto')+'"'+(s.url?.startsWith('https://')?' target="_blank" rel="noopener noreferrer"':'')+'><span>'+date+'</span><strong>'+escapeHTML(s.city)+'<small>'+escapeHTML(s.venue)+'</small></strong><b>'+(s.url?(en?'Tickets':'Entradas'):(en?'Notify me':'Avísame'))+'</b></a>'
+  }).join('')
+}
+
+// Keep the four editorial picks at the front when new photos arrive from Estudio.
+export function artistPhotos(photos){
+  const artist=photos.filter(p=>p.place==='raxt')
+  return [...artist.filter(p=>p.featured),...artist.filter(p=>!p.featured)]
+}
+export function galleryHtml(photos,items,lang='es'){
+  return items.map(p=>{
+    const label=lang==='en'&&p.en?p.en:p.caption
+    return '<button type="button" data-photo="'+photos.indexOf(p)+'" aria-label="'+(lang==='en'?'Enlarge · ':'Ampliar · ')+escapeHTML(label)+'"><img alt="'+escapeHTML(label)+'" decoding="async" loading="lazy" src="'+escapeHTML(p.url)+'"></button>'
+  }).join('')
+}
+
+// Round up the last partial second so the timer never finishes before the deadline.
+export function timeLeft(deadline,now){
+  const total=Math.max(0,Math.ceil((deadline-now)/1000))
+  return [Math.floor(total/86400),Math.floor(total/3600)%24,Math.floor(total/60)%60,total%60]
+    .map(part=>String(part).padStart(2,'0'))
+}

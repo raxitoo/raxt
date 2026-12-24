@@ -1,0 +1,14 @@
+{
+  "name": "raxt",
+  "version": "1.0.0",
+  "description": "Sitio oficial de RAXT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "build": "node export.mjs && node --test",
+    "test": "node export.mjs && node --test"
+  }
+}

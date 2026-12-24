@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es-CO"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505">
+<title>RAXT — San Pedro, Putumayo</title>
+<meta name="description" content="RAXT, artista, compositor y productor de San Pedro, Putumayo. Escucha su música, mira sus videos y lee el periódico Loverboy.">
+<meta property="og:title" content="RAXT · Desde Putumayo"><meta property="og:type" content="website">
+<script type="application/ld+json">__SEO__</script>
+<style>__CSS__</style>
+<noscript><style>#welcome,#loverboy,.openpaper,#morePhotos,#moreLPs,#subscribe,.chapters,.language,#menu,#expand{display:none}body.locked{overflow:auto}#site{visibility:visible}.vinyls .lp[hidden]{display:block!important}#bio .reveal span{color:inherit}</style></noscript>
+</head>
+<body class="locked">
+<div id="welcome">
+ <canvas id="velvet" aria-hidden="true"></canvas><div id="stars" aria-hidden="true"></div>
+ <canvas width="1000" height="630" class="expansion" aria-hidden="true"></canvas>
+ <div class="dusk" aria-hidden="true"></div>
+ <div class="locket"><button id="unlock" type="button" aria-label="Toca la cerradura para entrar a RAXT" data-label="Tap the lock to enter RAXT"></button>__HEART__</div>
+</div>
+<div id="site">
+__SYMBOLS__
+<header>
+<a href="#inicio" class="logo" aria-label="RAXT, inicio" data-label="RAXT, home">__LOGO__</a>
+<nav id="nav"><a href="#bio">RAXT</a><a href="#musica" data-en="Music">Música</a><a href="#videos">Videos</a><a href="#contacto" data-en="Contact">Contacto</a></nav>
+<div class="headEnd"><div class="social">__ICONS__</div>
+<div class="language" role="group" aria-label="Idioma" data-label="Language"><button lang="es" data-lang="es" aria-pressed="true">ES</button><button lang="en" data-lang="en" aria-pressed="false">EN</button></div></div>
+<button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+<main>
+<section id="inicio">
+<div class="heroShot"><img class="portrait" src="assets/libro.webp" fetchpriority="high" alt="RAXT con corbata y un libro abierto sobre la cabeza"></div>
+<div class="coverType"><a id="spotlight" href="__LATEST__" target="_blank" rel="noopener"><span class="label"><span data-en="Featured release">Lanzamiento destacado</span></span><strong>__FEATURED__</strong></a>
+<h1>RAXT</h1></div>
+</section>
+<div class="marquee" aria-hidden="true">__STRIP__</div>
+<section id="loverboy" aria-labelledby="fmTitle">
+  <h2 id="fmTitle">Loverboy FM</h2>
+  <div id="countdown" data-deadline="2027-03-19T19:00:00-04:00" role="timer" aria-live="off" aria-label="Cuenta regresiva" data-label="Countdown">
+    <div><b>00</b><span data-en="Days">Días</span></div>
+    <div><b>00</b><span data-en="Hours">Horas</span></div>
+    <div><b>00</b><span data-en="Minutes">Minutos</span></div>
+    <div><b>00</b><span data-en="Seconds">Segundos</span></div>
+  </div>
+</section>
+<section id="shows" class="block">
+<div class="title"><h2 class="showTitle">Shows <span id="showLock" role="img" aria-label="Bloqueado" data-label="Locked"><img src="assets/shows-lock.webp" alt="" width="384" height="512"></span></h2><a class="label" href="#contacto" data-en="Booking">Contrataciones</a></div>
+<div id="dates">__DATES__</div></section>
+<section id="musica" class="block">
+<div class="split music">
+<div class="recordWall"><a href="__LATEST__" target="_blank" rel="noopener" class="bigRecord"><img loading="lazy" src="__ART__" alt="__FEATURED__ en Spotify"></a></div>
+<div class="platforms"><div><h2 data-en="Music">Música</h2><p id="currentSong">__FEATURED__</p></div>
+<a href="__SPOTIFY__" target="_blank" rel="noopener">Spotify</a>
+<a href="__APPLE__" target="_blank" rel="noopener">Apple Music</a>
+<a href="__DEEZER__" target="_blank" rel="noopener">Deezer</a>
+<a href="__YOUTUBE__" target="_blank" rel="noopener">YouTube</a>
+</div></div>
+<div class="subheading"><h3 data-en="Releases">Lanzamientos</h3><button class="label underline" id="expand" aria-expanded="false" aria-controls="albums">Ver todo</button></div>
+<div class="grid" id="albums">__TRACKS__</div></section>
+<section id="videos" class="block">
+<div class="title"><h2 data-en="Music videos">Videos musicales</h2><a class="label" href="__YOUTUBE__" target="_blank" rel="noopener">YouTube</a></div>
+<div class="grid" id="clips">__VIDEOS__</div></section>
+<section id="bio" class="block">
+<div class="label" data-en="Biography">Biografía</div>
+<p class="reveal" data-en="H Luis Enriquez Narvaez first took the mic in freestyle battles in 2016. He comes from San Pedro, in Colombia’s Alto Putumayo region. He signs his songs as RAXT. His other tag is Loverboy.">H Luis Enriquez Narvaez empezó en las batallas de freestyle en 2016. Viene de San Pedro, en el Alto Putumayo colombiano. Firma sus canciones como RAXT. Su otro tag es Loverboy.</p>
+<div class="bioNotes"><p data-en="A battle gives you one chance to land a line. In the studio, you can spend a whole night deciding where to put a breath. RAXT works on both sides of the microphone as an artist, songwriter and producer.">Una batalla da una sola oportunidad para rematar una frase. En el estudio se puede dedicar una noche entera a decidir dónde respirar. RAXT trabaja a ambos lados del micrófono como artista, compositor y productor.</p>
+<p data-en="His favourites include Duki, Justin Bieber, Post Malone, Madison Beer, Drake, PARTYNEXTDOOR (PND), Blessd and Arcángel. Among record labels, Cactus Jack is a particular favourite.">Entre sus favoritos están Duki, Justin Bieber, Post Malone, Madison Beer, Drake, PARTYNEXTDOOR (PND), Blessd y Arcángel. De los sellos discográficos, destaca a Cactus Jack.</p></div>
+<button class="openpaper readmore" data-en="Read the profile">Leer la crónica</button>
+</section>
+<section id="origen" class="chapters">
+<div class="split pinned">
+<div class="narrative">
+<div class="chapterTop label"><span>RAXT</span><span id="counter">01 / 03</span></div>
+<div class="storyFrame">
+<div class="detail"><span class="label" data-en="Where it began">El origen</span><h2>San<br>Pedro</h2><p data-en="On the road from Colón to Sibundoy, in southern Colombia.">En el camino entre Colón y Sibundoy, al sur de Colombia.</p><button class="showmap readmore" data-town="sanpedro" data-en="Visit San Pedro">Visitar San Pedro</button></div>
+<div class="detail" hidden><span class="label" data-en="Sibundoy Valley">Valle de Sibundoy</span><h2>Alto<br>Putumayo</h2><p data-en="Four highland towns and the paths between them.">Cuatro pueblos de montaña y los caminos que los unen.</p><button class="showmap readmore" data-town="alto" data-en="Explore the valley">Conocer el valle</button></div>
+<div class="detail" hidden><span class="label" data-en="Southern Colombia">Sur de Colombia</span><h2>Putumayo</h2><p data-en="Thirteen municipalities and the place RAXT calls home. The place where inspiration gets serious.">Trece municipios y el lugar que RAXT llama hogar. Ese lugar donde la inspiración va en serio.</p><button class="showmap readmore" data-en="Explore the map">Explorar el mapa</button></div>
+</div>
+<div class="chapterButtons"><button data-step="0">San Pedro</button><button data-step="1">Alto Putumayo</button><button data-step="2">Putumayo</button></div>
+<div class="progress"><span></span></div></div>
+<div class="panels">
+<button class="panel showmap" aria-label="Ampliar el mapa de Putumayo" data-label="Open the map of Putumayo">__MAP__</button>
+<button class="panel showmap valley" hidden data-town="alto" aria-label="Explorar el Alto Putumayo" data-label="Explore Alto Putumayo">__VALLEY__</button>
+<button hidden class="panel showmap geo" aria-label="Ver los municipios de Putumayo" data-label="View the municipalities of Putumayo">__MAP__</button>
+</div></div></section>
+<section id="tienda" class="block"><div class="title"><h2>Shop</h2><span class="label"><span data-en="Vinyl / Series of 7">Vinilos / Serie de 7</span></span></div>
+<div class="vinyls" id="vinyls">__DISCS__</div>
+<button type="button" id="moreLPs" aria-label="Mostrar los otros tres vinilos" aria-controls="vinyls" aria-expanded="false">+</button></section>
+<section id="fotos" class="block">
+<div class="title"><h2 data-en="Photos">Fotos</h2></div>
+<div id="gallery" class="gallery">__PHOTOS__</div>
+<button type="button" class="label" id="morePhotos" aria-controls="gallery" aria-expanded="false">Ver más</button>
+</section>
+<section id="contacto" class="block">
+<h2><span data-en="Follow">Sigue a</span> RAXT</h2>
+<form id="subscribe"><p data-en="Get new releases and show dates from RAXT.">Recibe los lanzamientos y las fechas de RAXT.</p><div class="row"><input type="email" name="email" maxlength="254" autocomplete="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico" data-label="Email address"><button data-en="Subscribe">Suscribirme</button></div>
+<label><input type="checkbox" required> <span data-en="I agree to receive email updates from RAXT.">Acepto recibir novedades de RAXT por correo.</span></label><output id="message" aria-live="polite"></output></form>
+<div class="studio" data-nosnippet><strong data-en="RAXT Studio">Estudio RAXT</strong>
+<span>__STUDIO__</span>
+<span data-en="By appointment only">Solo con cita previa</span></div>
+<p><span data-en="Press and booking">Prensa y contrataciones</span> &nbsp; <a id="booking" href="__IG__" target="_blank" rel="noopener" class="underline" data-en="Message @raxt.x">Escribir a @raxt.x</a></p>
+</section>
+</main>
+<footer><div class="footerLinks"><a href="#loverboy">Loverboy FM</a><a href="#shows">Shows</a><a href="#tienda">Shop</a><a href="#origen">Putumayo</a><a href="#fotos" data-en="Photos">Fotos</a></div><div id="social">__SOCIAL__</div>
+<small>Developed by RAXT Entertainment LLC. &amp; La Nueva Gerencia LLC.</small><small>© 2026 RAXT Entertainment LLC. &amp; La Nueva Gerencia LLC. <span data-en="All rights reserved.">Todos los derechos reservados.</span></small></footer>
+<button class="openpaper gazette" aria-label="Abrir el periódico Loverboy" data-label="Read the Loverboy newspaper" title="Leer el periódico"><span class="frontPage" aria-hidden="true"><b>Loverboy</b><span>San Pedro, Putumayo</span><em>Loverboy</em><i></i><i></i></span></button>
+</div>
+<dialog id="player" aria-label="Reproductor de YouTube" data-label="YouTube player"><div class="toolbar"><h3></h3><button class="close" aria-label="Cerrar video" data-label="Close video">×</button></div><div id="screen"></div><a target="_blank" rel="noopener noreferrer" class="readmore" data-en="Watch on YouTube">Ver en YouTube</a></dialog>
+<dialog id="atlas" class="glass" aria-label="Mapa interactivo de Putumayo" data-label="Interactive map of Putumayo">
+<div class="toolbar"><div class="mapTabs"><button data-zone="putumayo" data-en="Department">Departamento</button><button data-zone="alto">Alto Putumayo</button><button data-zone="sanpedro">San Pedro</button></div><button class="close" aria-label="Cerrar mapa" data-label="Close map">×</button></div>
+<div class="atlasScroll">
+<div id="carto"></div><div class="mapnav"><label for="places" data-en="Explore a place">Explorar un lugar</label><select id="places" aria-label="Elegir municipio o lugar" data-label="Select a municipality or place"></select></div>
+<article id="history" aria-live="polite"></article></div></dialog>
+<dialog id="paper" aria-label="Periódico Loverboy" data-label="Loverboy newspaper">
+<div class="paperline"><span>VOL. I &nbsp; · &nbsp; No. 01</span><span data-en="Tuesday, December 22, 2026">Martes, 22 de diciembre de 2026</span><button class="close" aria-label="Cerrar periódico" data-label="Close newspaper">×</button></div>
+<div class="editor"><h2>Loverboy</h2>
+<div class="motto" data-en="Music and stories from San Pedro, Putumayo">Música y crónicas desde San Pedro, Putumayo</div>
+<div id="story"></div></div></dialog>
+<dialog id="photo" aria-label="Fotografía" data-label="Photograph"><button class="close" aria-label="Cerrar foto" data-label="Close photo">×</button><figure><img alt=""><figcaption aria-live="polite"><p></p><a href="__IG__" class="underline" target="_blank" rel="noopener noreferrer" data-en="View on Instagram" hidden>Ver en Instagram</a></figcaption></figure>
+<div class="photoNav"><button id="prevPhoto" data-en="Previous">Anterior</button><button id="nextPhoto" data-en="Next">Siguiente</button></div></dialog>
+<script id="hosts" type="application/json">{}</script><script id="catalog" type="application/json">__DATA__</script><script id="geodata" type="application/json">__GEO__</script>
+<script id="editorial" type="application/json">__STORIES__</script><script>__JS__</script>
+</body></html>
