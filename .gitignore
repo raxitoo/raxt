@@ -10,3 +10,5 @@ dist/
 *.key
 *.log
 public/index.html
+.secrets/
+amplify.local.json

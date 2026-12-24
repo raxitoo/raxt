@@ -10,14 +10,19 @@ export function featuredRelease(catalog){
 export function tracksHtml(tracks,lang="es"){
   return tracks.map(t=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(t.url)+'"><img loading="lazy" src="'+escapeHTML(t.cover)+'" alt="'+(lang==="en"?"Cover of ":"Portada de ")+escapeHTML(t.title)+'"><strong>'+escapeHTML(t.title)+'</strong><small>'+escapeHTML(t.artists.join(' · '))+'</small></a>').join('')
 }
-export function videosHtml(videos){
-  const card=t=>'<a data-video="'+escapeHTML(t.id)+'" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+escapeHTML(t.id)+'"><img loading="lazy" src="'+escapeHTML(t.cover)+'" alt=""><span class="play" aria-hidden="true"></span><strong>'+escapeHTML(t.title)+'</strong></a>'
+export function videosHtml(videos,lang='es'){
+  const card=t=>{
+    const url=t.playlist?'https://www.youtube.com/playlist?list='+t.playlist:'https://www.youtube.com/watch?v='+t.id
+    const list=t.playlist?' data-playlist="'+escapeHTML(t.playlist)+'"':''
+    const edition=t.alternate?'<small>'+(lang==='en'?'Second edition':'Segunda edición')+'</small>':''
+    return '<a data-video="'+escapeHTML(t.id)+'"'+list+' target="_blank" rel="noopener noreferrer" href="'+escapeHTML(url)+'"><img '+(t.square?'class="single" ':'')+'loading="lazy" src="'+escapeHTML(t.cover)+'" alt=""><span class="play" aria-hidden="true"></span><strong>'+escapeHTML(t.title)+edition+'</strong></a>'
+  }
   const group=(kind,label)=>{const items=videos.filter(t=>t.kind===kind);return items.length?(label?'<h3>'+label+'</h3>':'')+'<section class="'+kind+'">'+items.map(card).join('')+'</section>':''}
   return group('video','')+group('art','Art tracks')
 }
 export function showHtml(shows,lang='es'){
   const en=lang==='en'
-  if(!shows.length)return '<a class="event lockedShow" href="#contacto"><strong>'+(en?'Dates under lock and key':'Fechas bajo llave')+'<small>'+(en?'Get the next announcement':'Recibe el próximo anuncio')+'</small></strong><b>'+(en?'Notify me':'Avísame')+'</b></a>'
+  if(!shows.length)return ''
   return shows.map(s=>{
     const stamp=new Date(s.date+'T12:00Z')
     const date=stamp.getUTCDate().toString().padStart(2,'0')+'<small>'+stamp.toLocaleString(en?'en-US':'es-CO',{month:'long',timeZone:'UTC'})+'</small>'

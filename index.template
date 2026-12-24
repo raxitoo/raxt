@@ -2,6 +2,7 @@
 <html lang="es-CO"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505">
 <title>RAXT</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/raxt.svg">
 <meta name="description" content="RAXT, artista, compositor y productor de San Pedro, Putumayo. Escucha su música, mira sus videos y lee el periódico Loverboy.">
 <meta property="og:title" content="RAXT"><meta property="og:type" content="website">
 <script type="application/ld+json">__SEO__</script>
@@ -63,21 +64,21 @@ __SYMBOLS__
 <p class="reveal" data-en="H Luis Enriquez Narvaez first took the mic in freestyle battles in 2016. He comes from San Pedro, in Colombia’s Alto Putumayo region. He signs his songs as RAXT. His other tag is Loverboy.">H Luis Enriquez Narvaez empezó en las batallas de freestyle en 2016. Viene de San Pedro, en el Alto Putumayo colombiano. Firma sus canciones como RAXT. Su otro tag es Loverboy.</p>
 <div class="bioNotes"><p data-en="A battle gives you one chance to land a line. In the studio, you can spend a whole night deciding where to put a breath. RAXT works on both sides of the microphone as an artist, songwriter and producer.">Una batalla da una sola oportunidad para rematar una frase. En el estudio se puede dedicar una noche entera a decidir dónde respirar. RAXT trabaja a ambos lados del micrófono como artista, compositor y productor.</p>
 <p data-en="His favourites include Duki, Justin Bieber, Post Malone, Madison Beer, Drake, PARTYNEXTDOOR (PND), Blessd and Arcángel. Among record labels, Cactus Jack is a particular favourite.">Entre sus favoritos están Duki, Justin Bieber, Post Malone, Madison Beer, Drake, PARTYNEXTDOOR (PND), Blessd y Arcángel. De los sellos discográficos, destaca a Cactus Jack.</p></div>
-<button class="openpaper readmore" data-en="Read the profile">Leer la crónica</button>
+
 </section>
 <section id="origen" class="chapters">
 <div class="split pinned">
 <div class="narrative">
 <div class="chapterTop label"><span>RAXT</span></div>
 <div class="storyFrame">
-<div class="detail"><span class="label" data-en="Where it began">El origen</span><h2>San<br>Pedro</h2><p data-en="On the road from Colón to Sibundoy, in southern Colombia.">En el camino entre Colón y Sibundoy, al sur de Colombia.</p><button class="showmap readmore" data-town="sanpedro" data-en="Visit San Pedro">Visitar San Pedro</button></div>
-<div class="detail" hidden><span class="label" data-en="Sibundoy Valley">Valle de Sibundoy</span><h2>Alto<br>Putumayo</h2><p data-en="Four highland towns and the paths between them.">Cuatro pueblos de montaña y los caminos que los unen.</p><button class="showmap readmore" data-town="alto" data-en="Explore the valley">Conocer el valle</button></div>
-<div class="detail" hidden><span class="label" data-en="Southern Colombia">Sur de Colombia</span><h2>Putumayo</h2><p data-en="Thirteen municipalities and the place RAXT calls home. The place where inspiration gets serious.">Trece municipios y el lugar que RAXT llama hogar. Ese lugar donde la inspiración va en serio.</p><button class="showmap readmore" data-en="Explore the map">Explorar el mapa</button></div>
+<div class="detail"><span class="label" data-en="Where it began">El origen</span><h2>San<br>Pedro</h2><p data-en="On the road from Colón to Sibundoy, in southern Colombia.">En el camino entre Colón y Sibundoy, al sur de Colombia.</p></div>
+<div class="detail" hidden><span class="label" data-en="Sibundoy Valley">Valle de Sibundoy</span><h2>Alto<br>Putumayo</h2><p data-en="Four highland towns and the paths between them.">Cuatro pueblos de montaña y los caminos que los unen.</p></div>
+<div class="detail" hidden><span class="label" data-en="Southern Colombia">Sur de Colombia</span><h2>Putumayo</h2><p data-en="Thirteen municipalities and the place RAXT calls home. The place where inspiration gets serious.">Trece municipios y el lugar que RAXT llama hogar. Ese lugar donde la inspiración va en serio.</p></div>
 </div>
 <div class="chapterButtons"><button data-step="0">San Pedro</button><button data-step="1">Alto Putumayo</button><button data-step="2">Putumayo</button></div>
 <div class="progress"><span></span></div></div>
 <div class="panels">
-<button class="panel showmap" aria-label="Ampliar el mapa de Putumayo" data-label="Open the map of Putumayo">__MAP__</button>
+<button class="panel showmap" data-town="sanpedro" aria-label="San Pedro, Putumayo" data-label="San Pedro, Putumayo">__MAP__</button>
 <button class="panel showmap valley" hidden data-town="alto" aria-label="Explorar el Alto Putumayo" data-label="Explore Alto Putumayo">__VALLEY__</button>
 <button hidden class="panel showmap geo" aria-label="Ver los municipios de Putumayo" data-label="View the municipalities of Putumayo">__MAP__</button>
 </div></div></section>
@@ -96,11 +97,11 @@ __SYMBOLS__
 <p><span data-en="Press and booking">Prensa y contrataciones</span> &nbsp; <a id="booking" href="__IG__" target="_blank" rel="noopener" class="underline" data-en="Message @raxt.x">Escribir a @raxt.x</a></p>
 </section>
 </main>
-<footer><div class="footerLinks"><a href="#loverboy">Loverboy FM</a><a href="#shows">Shows</a><a href="#tienda">Shop</a><a href="#origen">Putumayo</a><a href="#fotos" data-en="Photos">Fotos</a></div><div id="social">__SOCIAL__</div>
-<small>Developed by RAXT Entertainment LLC. &amp; La Nueva Gerencia LLC.</small><small>© 2026 RAXT Entertainment LLC. &amp; La Nueva Gerencia LLC. <span data-en="All rights reserved.">Todos los derechos reservados.</span></small></footer>
+<footer><div class="footerLinks"><a href="#loverboy">Loverboy FM</a><a href="#shows">Shows</a><a href="#tienda">Shop</a><a href="#origen">Putumayo</a><a href="#fotos" data-en="Photos">Fotos</a></div>
+<small>© 2026 RAXT Entertainment LLC. &amp; La Nueva Gerencia LLC. <span data-en="All rights reserved.">Todos los derechos reservados.</span></small></footer>
 <button class="openpaper gazette" aria-label="Abrir el periódico Loverboy" data-label="Read the Loverboy newspaper" title="Leer el periódico"><span class="frontPage" aria-hidden="true"><b>Loverboy</b><span>San Pedro, Putumayo</span><em>Loverboy</em><i></i><i></i></span></button>
 </div>
-<dialog id="player" aria-label="Reproductor de YouTube" data-label="YouTube player"><div class="toolbar"><h3></h3><button class="close" aria-label="Cerrar video" data-label="Close video">×</button></div><div id="screen"></div><a target="_blank" rel="noopener noreferrer" class="readmore" data-en="Watch on YouTube">Ver en YouTube</a></dialog>
+<dialog id="player" aria-label="Reproductor de YouTube" data-label="YouTube player"><div class="toolbar"><h3></h3><button class="close" aria-label="Cerrar video" data-label="Close video">×</button></div><div id="screen"></div><a target="_blank" rel="noopener noreferrer" class="label underline" data-en="Watch on YouTube">Ver en YouTube</a></dialog>
 <dialog id="atlas" class="glass" aria-label="Mapa interactivo de Putumayo" data-label="Interactive map of Putumayo">
 <div class="toolbar"><div class="mapTabs"><button data-zone="putumayo" data-en="Department">Departamento</button><button data-zone="alto">Alto Putumayo</button><button data-zone="sanpedro">San Pedro</button></div><button class="close" aria-label="Cerrar mapa" data-label="Close map">×</button></div>
 <div class="atlasScroll">
@@ -113,6 +114,7 @@ __SYMBOLS__
 <div id="story"></div></div></dialog>
 <dialog id="photo" aria-label="Fotografía" data-label="Photograph"><button class="close" aria-label="Cerrar foto" data-label="Close photo">×</button><figure><img alt=""><figcaption aria-live="polite"><p></p><a href="__IG__" class="underline" target="_blank" rel="noopener noreferrer" data-en="View on Instagram" hidden>Ver en Instagram</a></figcaption></figure>
 <div class="photoNav"><button id="prevPhoto" data-en="Previous">Anterior</button><button id="nextPhoto" data-en="Next">Siguiente</button></div></dialog>
+<script id="newsletter" type="application/json">__NEWSLETTER__</script>
 <script id="hosts" type="application/json">{}</script><script id="catalog" type="application/json">__DATA__</script><script id="geodata" type="application/json">__GEO__</script>
 <script id="editorial" type="application/json">__STORIES__</script><script>__JS__</script>
 </body></html>

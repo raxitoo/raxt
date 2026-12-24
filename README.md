@@ -23,3 +23,9 @@ Usa Node.js 22 o posterior. Ejecuta `npm ci` y `npm run build` y sirve el conten
 La edición estática usa el perfil oficial de Instagram para las solicitudes de prensa y contratación. Las herramientas internas y los datos de suscriptores quedan fuera de este repositorio.
 
 © RAXT Entertainment LLC. & La Nueva Gerencia LLC. Todos los derechos reservados.
+
+## Suscripciones
+
+La compilación de Amplify proporciona `AMPLIFY_BACKEND_URL` y `AMPLIFY_BACKEND_PUBLISHABLE_KEY`. Solo la URL del servicio y su clave de uso público llegan al navegador. Sin ellas, las copias estáticas enlazan al formulario oficial y el sitio principal desactiva el registro.
+
+La migración en `migrations/` habilita la función `subscribe_raxt`. Con consentimiento se registra el correo normalizado, idioma y hora en `newsletter.subscribers`. Si se repite un correo, la función devuelve la misma respuesta y conserva un solo registro. La tabla queda fuera de la API pública. Para consultar la lista se requiere acceso administrativo a la base de producción. No se envían campañas ni correos de confirmación.

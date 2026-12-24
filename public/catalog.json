@@ -9,17 +9,15 @@
   },
   "tracks": [
     {
-      "title": "FACE CARD",
+      "title": "MI KYLOO",
       "artists": [
-        "RV.1",
-        "RAXT",
-        "PRESTIGE CC"
+        "RAXT"
       ],
-      "url": "https://open.spotify.com/track/2vmxnWAeTP7DDgZNaSR9MI",
-      "cover": "assets/face-card.jpg",
-      "ms": 142083,
-      "date": "2026-11-30",
-      "apple": "https://music.apple.com/us/album/face-card/6838479545?i=6838479547&uo=4"
+      "url": "https://open.spotify.com/track/3MlzV3nJOBXalFNT0FJsav",
+      "cover": "assets/mi-kyloo.jpg",
+      "ms": 155452,
+      "date": "2025-10-06",
+      "apple": "https://music.apple.com/us/album/mi-kyloo/1823425154?i=1823425156&uo=4"
     },
     {
       "title": "APARTMENT",
@@ -45,15 +43,33 @@
       "apple": "https://music.apple.com/us/album/bvlgari/1850735807?i=1850735808&uo=4"
     },
     {
-      "title": "MI KYLOO",
+      "title": "PRINCEXXXA 2.0",
       "artists": [
-        "RAXT"
+        "PHANTOM AMUK",
+        "JZA3B.",
+        "RAXT",
+        "RO∆",
+        "HAD3S66.",
+        "NI0 GARC!A.",
+        "ANUBYIS.."
       ],
-      "url": "https://open.spotify.com/track/3MlzV3nJOBXalFNT0FJsav",
-      "cover": "assets/mi-kyloo.jpg",
-      "ms": 155452,
-      "date": "2025-10-06",
-      "apple": "https://music.apple.com/us/album/mi-kyloo/1823425154?i=1823425156&uo=4"
+      "url": "https://open.spotify.com/track/5Mw4w4ayZ4k7QzMPK4VMqG",
+      "cover": "assets/princexxxa-2.jpg",
+      "ms": 408447,
+      "date": "2025-08-09"
+    },
+    {
+      "title": "FACE CARD",
+      "artists": [
+        "RV.1",
+        "RAXT",
+        "PRESTIGE CC"
+      ],
+      "url": "https://open.spotify.com/track/2vmxnWAeTP7DDgZNaSR9MI",
+      "cover": "assets/face-card.jpg",
+      "ms": 142083,
+      "date": "2026-11-30",
+      "apple": "https://music.apple.com/us/album/face-card/6838479545?i=6838479547&uo=4"
     },
     {
       "title": "GENESSYS",
@@ -126,34 +142,86 @@
       "kind": "video"
     },
     {
-      "title": "FACE CARD",
-      "id": "N2kCrbrvYOI",
-      "cover": "assets/N2kCrbrvYOI.jpg",
-      "kind": "art"
-    },
-    {
-      "title": "NYC FREESTYLE",
-      "id": "lgkWmxkEOfU",
-      "cover": "assets/lgkWmxkEOfU.jpg",
+      "title": "MI KYLOO",
+      "id": "Ny55dTf_wsY",
+      "playlist": "OLAK5uy_moJkDMHkMggNbdfTeKbcqvnh86OYu_9_0",
+      "cover": "assets/Ny55dTf_wsY.jpg",
       "kind": "art"
     },
     {
       "title": "APARTMENT",
       "id": "I7JtPucuozw",
+      "playlist": "OLAK5uy_lRKe_rUCeCHhlZzT9b7BBBJSWsUBfLNf4",
       "cover": "assets/I7JtPucuozw.jpg",
       "kind": "art"
     },
     {
       "title": "BVLGARI",
       "id": "LFxgiL57eLA",
+      "playlist": "OLAK5uy_kD4QlGzCSCWCOKuHfLZZlnPT7qLMW-0Rc",
       "cover": "assets/LFxgiL57eLA.jpg",
       "kind": "art"
     },
     {
-      "title": "MI KYLOO",
-      "id": "Ny55dTf_wsY",
-      "cover": "assets/Ny55dTf_wsY.jpg",
+      "title": "PRINCEXXXA 2.0",
+      "id": "gPjzCiexafc",
+      "playlist": "OLAK5uy_mO_FbLrG2XoRNm_0z8Ylh9dpcjlIRP5R0",
+      "cover": "assets/gPjzCiexafc.jpg",
       "kind": "art"
+    },
+    {
+      "title": "FACE CARD",
+      "id": "N2kCrbrvYOI",
+      "playlist": "OLAK5uy_lM_EwE-mZUuO-SAcKnjMXoAfF2eohJBLE",
+      "cover": "assets/N2kCrbrvYOI.jpg",
+      "kind": "art"
+    },
+    {
+      "title": "NYC FREESTYLE",
+      "id": "lgkWmxkEOfU",
+      "playlist": "OLAK5uy_mUfBcdXXTjJm3bw0Jsvnpqu3hRDdrsQb8",
+      "cover": "assets/lgkWmxkEOfU.jpg",
+      "kind": "art"
+    },
+    {
+      "title": "DESAPERCY",
+      "id": "jJaoaM6BwXg",
+      "playlist": "OLAK5uy_lQNi8fvPoLqI8JoK4BU0m7xPml0VsWORY",
+      "cover": "assets/desapercy.jpg",
+      "kind": "art",
+      "square": true
+    },
+    {
+      "title": "GENESSYS",
+      "id": "0ZK1awU7FK8",
+      "playlist": "OLAK5uy_kVT8i8QbiaiwEPRzBTkOqVXndKZcLNCsY",
+      "cover": "assets/genessys.jpg",
+      "kind": "art",
+      "square": true
+    },
+    {
+      "title": "LA YZ",
+      "id": "mbJF7CBa9QE",
+      "playlist": "OLAK5uy_mIFdVurGa33DTkJCWZHufF0YKAtpYB778",
+      "cover": "assets/la-yz.jpg",
+      "kind": "art",
+      "square": true
+    },
+    {
+      "title": "STARBOY",
+      "id": "x-wLQCPA6F0",
+      "playlist": "OLAK5uy_koZaPjjDz8GoJ4J-8kqQH2jtMK8QBUALo",
+      "cover": "assets/starboy.jpg",
+      "kind": "art",
+      "square": true
+    },
+    {
+      "title": "PRINCEXXXA 2.0",
+      "id": "xoUYcKFQIWM",
+      "playlist": "OLAK5uy_kzD7Dhz3SuTBgeyB_y8YxwN6VvXsaM7uQ",
+      "cover": "assets/xoUYcKFQIWM.jpg",
+      "kind": "art",
+      "alternate": true
     }
   ],
   "shows": [],

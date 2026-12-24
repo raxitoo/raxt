@@ -67,3 +67,46 @@ test('Contacto contiene la suscripción con consentimiento y omite la ubicación
   assert.match(contact,/>Suscribirme<\/button>/)
   for(const doc of [html,profile])assert.doesNotMatch(doc,/class="studio"|__STUDIO__|cita previa|appointment only/i)
 })
+
+test('La selección de Spotify coincide con los cuatro primeros lanzamientos de YouTube',()=>{
+  const catalog=JSON.parse(html.match(/<script id="catalog" type="application\/json">(.*?)<\/script>/)[1])
+  const order=['MI KYLOO','APARTMENT','BVLGARI','PRINCEXXXA 2.0']
+  const art=catalog.videos.filter(t=>t.kind==='art')
+  const clips=catalog.videos.filter(t=>t.kind==='video')
+  for(const entries of [catalog.tracks,art])assert.deepEqual(entries.slice(0,4).map(t=>t.title),order)
+  assert.equal(catalog.tracks[3].url,'https://open.spotify.com/track/5Mw4w4ayZ4k7QzMPK4VMqG')
+  assert.ok(catalog.tracks[3].artists.includes('PHANTOM AMUK'))
+  assert.equal(art[3].playlist,'OLAK5uy_mO_FbLrG2XoRNm_0z8Ylh9dpcjlIRP5R0')
+  assert.equal(art[3].id,'gPjzCiexafc')
+  assert.equal(new Set(art.map(t=>t.playlist)).size,11)
+  assert.equal(art.length,11)
+  assert.equal(clips.length,4)
+  for(const t of clips)assert.ok(art.some(x=>x.title===t.title))
+  const cards=html.match(/<section class="art">([\s\S]*?)<\/section>/)[1]
+  assert.equal(cards.match(/data-playlist="/g).length,11)
+  for(const t of art)assert.ok(cards.includes('href="https://www.youtube.com/playlist?list='+t.playlist+'"'))
+  const stories=JSON.parse(html.match(/<script id="editorial" type="application\/json">(.*?)<\/script>/)[1])
+  for(const lang of ['en','es'])assert.ok(stories[lang][order[3]].length>=3)
+})
+
+test('Los controles se reducen al mapa, el periódico y los pequeños candados de la tienda',()=>{
+  const markup=html.split('<script id="newsletter"')[0]
+  assert.doesNotMatch(markup,/id="social"|Developed by|class="[^"]*readmore|class="event lockedShow"|>Locked<|>Bloqueado</)
+  assert.equal(markup.match(/class="[^"]*showmap/g)?.length,3)
+  assert.equal(markup.match(/<button[^>]*class="[^"]*panel showmap/g)?.length,3)
+  assert.equal(markup.match(/shows-lock\.webp/g)?.length,8)
+  assert.match(markup,/<div id="dates"><\/div>/)
+  assert.equal(markup.match(/class="openpaper/g)?.length,1)
+  for(const doc of [html,profile])assert.ok(doc.includes('href="/assets/raxt.svg"'))
+  assert.doesNotMatch(read('assets/raxt.svg'),/<rect|<image|black|#000/)
+  assert.doesNotThrow(()=>new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]))
+})
+
+test('El formulario utiliza la función de la base de su propio despliegue',()=>{
+  const config=JSON.parse(html.match(/<script id="newsletter" type="application\/json">(.*?)<\/script>/)[1])
+  assert.equal(config.signup,canonical(html)+'#contacto')
+  if(process.env.AMPLIFY_BACKEND_URL){
+    assert.equal(config.url,new URL(process.env.AMPLIFY_BACKEND_URL).origin+'/rest/rpc/subscribe_raxt')
+    assert.ok(config.key&&config.key===process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY)
+  }else assert.ok(!config.key&&!config.url)
+})

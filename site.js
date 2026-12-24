@@ -239,11 +239,61 @@ menu.onclick=()=>toggleNav(!$('#nav').classList.contains('expanded'))
 $('#nav').onclick=()=>toggleNav(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleNav(false);if(!intro.hidden)enter(true)}})
 const chapters=$('.chapters')
-if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{
-    $('.gazette').classList.toggle('byFooter',entry.intersectionRatio>0)
-  }).observe($('footer'))
+const topBar=$('header'), gazette=$('.gazette')
+let previousY=0
+topBar.addEventListener('focusin',()=>topBar.classList.remove('away'))
+function updateHeader(y){
+  topBar.classList.toggle('solid',y>35)
+  if(y<=topBar.offsetHeight||menu.getAttribute('aria-expanded')==='true'||topBar.querySelector(':focus-visible')){
+    topBar.classList.remove('away')
+  }else if(Math.abs(y-previousY)<7)return
+  else topBar.classList.toggle('away',y>previousY)
+  previousY=y
 }
+
+// Keep the entire rotated newspaper within reach after a drag or rotation.
+let drag=null, moved=false
+function placeGazette(x,y){
+  const margin=Math.ceil(gazette.offsetWidth*.14)
+  const bound=(n,max)=>Math.max(margin,Math.min(n,max-margin))
+  gazette.classList.add('positioned')
+  gazette.style.left=bound(x,document.documentElement.clientWidth-gazette.offsetWidth)+'px'
+  gazette.style.top=bound(y,innerHeight-gazette.offsetHeight)+'px'
+}
+gazette.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||drag)return
+  moved=false
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:gazette.offsetLeft,top:gazette.offsetTop}
+  gazette.setPointerCapture(e.pointerId)
+})
+gazette.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  if(!moved&&Math.hypot(dx,dy)<6)return
+  moved=true
+  gazette.classList.add('dragging')
+  placeGazette(drag.left+dx,drag.top+dy)
+})
+for(const type of ['lostpointercapture','pointerup','pointercancel']){
+  gazette.addEventListener(type,e=>{
+    if(drag?.id!==e.pointerId)return
+    drag=null
+    gazette.classList.remove('dragging')
+  })
+}
+gazette.addEventListener('click',e=>{
+  if(moved&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation()}
+  moved=false
+},true)
+gazette.addEventListener('keydown',e=>{
+  const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+  if(!dir)return
+  e.preventDefault()
+  placeGazette(gazette.offsetLeft+dir[0]*24,gazette.offsetTop+dir[1]*24)
+})
+addEventListener('resize',()=>{
+  if(gazette.classList.contains('positioned'))placeGazette(gazette.offsetLeft,gazette.offsetTop)
+})
 let words=[]
 function composeBio(){
   words=$('.reveal').textContent.trim().split(' ').map(word=>{
@@ -272,8 +322,8 @@ function updateScroll(){
   scrollPending=false
   if(body.classList.contains('locked'))return
   const y=Math.max(0,scrollY),h=innerHeight
-  $('header').classList.toggle('solid',y>35)
-  $('.gazette').classList.toggle('atTop',y<h*.58)
+  updateHeader(y)
+  gazette.classList.toggle('atTop',y<h*.58)
   if(!motion.matches&&y<h*1.1)cover.style.transform='translate3d(0,'+y*.24+'px,0)'
   const r=$('.reveal').getBoundingClientRect()
   const end=motion.matches?1:clamp((h*.83-r.top)/(h*.42+r.height*.4))
@@ -342,7 +392,11 @@ $('#clips').addEventListener('click',e=>{
   if(!a||!/^https?:$/.test(location.protocol)||e.ctrlKey||e.metaKey||e.shiftKey)return
   e.preventDefault()
   const frame=document.createElement('iframe')
-  frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(a.dataset.video)+'?autoplay=1&playsinline=1'
+  const embed=new URL('https://www.youtube-nocookie.com/embed/'+encodeURIComponent(a.dataset.video))
+  if(a.dataset.playlist)embed.searchParams.set('list',a.dataset.playlist)
+  embed.searchParams.set('autoplay','1')
+  embed.searchParams.set('playsinline','1')
+  frame.src=embed.href
   frame.title=a.textContent.trim();frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
   frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true
   $('#player h3').textContent=frame.title;$('#screen').replaceChildren(frame)
@@ -471,7 +525,7 @@ viewer.addEventListener('touchend',e=>{
 viewer.onclose=()=>{swipe=null;sequence=[];$('#photo img').removeAttribute('src')}
 function update(data){
   Object.assign(cat,data)
-  $('#albums').innerHTML=tracksHtml(cat.tracks,lang);$('#clips').innerHTML=videosHtml(cat.videos);displayPhotos()
+  $('#albums').innerHTML=tracksHtml(cat.tracks,lang);$('#clips').innerHTML=videosHtml(cat.videos,lang);displayPhotos()
   $('#showLock').hidden=cat.shows.length>0
   $('#dates').innerHTML=showHtml(cat.shows,lang)
   if(cat.booking){$('#booking').href='mailto:'+cat.booking;$('#booking').textContent=cat.booking}
@@ -495,7 +549,8 @@ function sectionLinks(){
   }
 }
 const preview=body.hasAttribute('data-standalone')||['file:','data:','blob:'].includes(location.protocol),subscription=$('#subscribe')
-const notices={offline:['Las suscripciones se abrirán próximamente.','Subscriptions will open soon.'],ok:['Revisa tu correo para confirmar la suscripción.','Check your email to confirm your subscription.'],error:['No pudimos procesar tu correo. Inténtalo más tarde.','We could not process your email. Please try again later.']}
+const newsletter=readData('newsletter')
+const notices={offline:['Las suscripciones se abrirán próximamente.','Subscriptions will open soon.'],ok:['Tu correo quedó registrado.','Your email is on the list.'],busy:['Registrando…','Signing up…'],error:['No pudimos procesar tu correo. Inténtalo más tarde.','We could not process your email. Please try again later.']}
 let live=false,statusKey=''
 function notify(key){
   statusKey=key;$('#message').textContent=key?tr(...notices[key]):''
@@ -543,15 +598,31 @@ if(entry||fromHash||location.hash==='#periodico'){
   }))
   if(entry==='periodico'||location.hash==='#periodico')$('.gazette').click()
 }else resize()
-if(preview||body.hasAttribute('data-static'))ready(false)
-else fetch('/api/catalog').then(r=>r.json()).then(data=>{if(data.tracks){update(data);if(paper.open)renderPaper();ready(data.subscriptions)}else ready(false)}).catch(()=>ready(false))
+ready(!preview&&newsletter.url&&newsletter.key)
+if(!live&&newsletter.signup&&new URL(newsletter.signup).origin!==location.origin){
+  subscription.hidden=true
+  const link=document.createElement('a')
+  link.href=new URL(newsletter.signup)
+  link.className='subscribeLink underline'
+  link.textContent='Suscribirme'
+  link.dataset.en='Subscribe'
+  staticText.push([link,link.textContent])
+  if(lang==='en')link.textContent=link.dataset.en
+  subscription.after(link)
+}
 subscription.onsubmit=async e=>{
   e.preventDefault()
   if(!live)return notify('offline')
-  const b=subscription.querySelector('button');b.disabled=true
+  const b=subscription.querySelector('button')
+  if(b.disabled||!subscription.reportValidity())return
+  const payload={p_email:subscription.elements.email.value.trim().toLowerCase(),p_language:lang,p_consent:subscription.elements.consent.checked}
+  b.disabled=true
+  notify('busy')
+  const controller=new AbortController()
+  const timeout=setTimeout(()=>controller.abort(),15000)
   try{
-    const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:subscription.elements.email.value,lang,consent:true})})
-    if(!r.ok)throw Error()
+    const r=await fetch(newsletter.url,{method:'POST',credentials:'omit',redirect:'error',signal:controller.signal,headers:{apikey:newsletter.key,'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    if(!r.ok||await r.json()!==true)throw Error()
     subscription.reset();notify('ok')
-  }catch{notify('error')}finally{b.disabled=false}
+  }catch{notify('error')}finally{clearTimeout(timeout);b.disabled=false}
 }
