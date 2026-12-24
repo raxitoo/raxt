@@ -27,27 +27,39 @@ test('Los saludos solo duran el 24 de diciembre y el primero de enero en Colombi
   assert.ok(existsSync('dist/assets/santa.mp3'))
 })
 
-test('El audio intenta arrancar solo y, si se bloquea, suena con el primer gesto sin repetirse',async()=>{
-  for(const blocked of [false,true]){
-    const document=new EventTarget()
-    let attempts=0,paused=false
-    class Audio {
-      paused=true
-      async play(){
-        attempts++
-        if(blocked&&attempts===1)throw {name:'NotAllowedError'}
-        this.paused=false
-      }
-      pause(){paused=true}
+test('La cerradura prepara el sonido y solo el final del mapa activa la risa',async()=>{
+  for(const outcome of ['ok','cancel','failed']){
+    let starts=0,closed=false
+    class AudioContext{
+      state='running'
+      async resume(){}
+      async decodeAudioData(){return {}}
+      createBufferSource(){return {connect(){},start(){starts++}}}
+      async close(){closed=true}
     }
-    const stop=runInNewContext('('+santaLaugh.toString()+')()',{document,Audio})
+    const fetch=async path=>{
+      assert.equal(path,'assets/santa.mp3')
+      if(outcome==='failed')throw Error('offline')
+      return {arrayBuffer:async()=>new ArrayBuffer(1)}
+    }
+    const laugh=runInNewContext('('+santaLaugh.toString()+')()',{window:{AudioContext},fetch})
     await new Promise(resolve=>setImmediate(resolve))
-    assert.equal(attempts,1)
-    for(const type of ['touchend','click','keydown'])document.dispatchEvent(new Event(type))
-    assert.equal(attempts,blocked?2:1)
-    stop(true)
-    assert.ok(paused)
+    assert.equal(starts,0)
+    if(outcome==='cancel')laugh.stop()
+    await laugh.play()
+    assert.equal(starts,outcome==='ok'?1:0)
+    if(!closed)laugh.stop()
+    assert.ok(closed)
   }
+  assert.ok(html.includes('if(t<2780)requestAnimationFrame(stretch)\n    else afterMap()'))
+  assert.ok(html.includes('}else resize()'))
+})
+
+test('La cabecera gótica y la miniatura del periódico dicen RAXT',()=>{
+  assert.ok(html.includes('<div class="editor"><h2>RAXT</h2>'))
+  assert.ok(html.includes('class="frontPage" aria-hidden="true"><b>RAXT</b>'))
+  assert.ok(html.includes('class="colophon"><b>RAXT</b>'))
+  assert.ok(html.includes('<h2 id="fmTitle">Loverboy FM</h2>'))
 })
 
 test('La pestaña, la vista previa y el nombre del sitio solo dicen RAXT',()=>{

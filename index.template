@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505">
 <title>RAXT</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/raxt.svg">
-<meta name="description" content="RAXT, artista, compositor y productor de San Pedro, Putumayo. Escucha su música, mira sus videos y lee el periódico Loverboy.">
+<meta name="description" content="RAXT, artista, compositor y productor de San Pedro, Putumayo. Escucha su música, mira sus videos y lee el periódico RAXT.">
 <meta property="og:title" content="RAXT"><meta property="og:type" content="website">
 <script type="application/ld+json">__SEO__</script>
 <style>__CSS__</style>
@@ -101,7 +101,7 @@ __SYMBOLS__
 </main>
 <footer><div class="footerLinks"><a href="#loverboy">Loverboy FM</a><a href="#shows">Shows</a><a href="#tienda">Shop</a><a href="#origen">Putumayo</a><a href="#fotos" data-en="Photos">Fotos</a></div>
 <small>© 2026 RAXT Entertainment LLC. &amp; La Nueva Gerencia LLC. <span data-en="All rights reserved.">Todos los derechos reservados.</span></small></footer>
-<button class="openpaper gazette" aria-label="Abrir el periódico Loverboy" data-label="Read the Loverboy newspaper" title="Leer el periódico"><span class="frontPage" aria-hidden="true"><b>Loverboy</b><span>San Pedro, Putumayo</span><em>Loverboy</em><i></i><i></i></span></button>
+<button class="openpaper gazette" aria-label="Abrir el periódico RAXT" data-label="Read the RAXT newspaper" title="Leer el periódico"><span class="frontPage" aria-hidden="true"><b>RAXT</b><span>San Pedro, Putumayo</span><em>Loverboy</em><i></i><i></i></span></button>
 </div>
 <dialog id="player" aria-label="Reproductor de YouTube" data-label="YouTube player"><div class="toolbar"><h3></h3><button class="close" aria-label="Cerrar video" data-label="Close video">×</button></div><div id="screen"></div><a target="_blank" rel="noopener noreferrer" class="label underline" data-en="Watch on YouTube">Ver en YouTube</a></dialog>
 <dialog id="atlas" class="glass" aria-label="Mapa interactivo de Putumayo" data-label="Interactive map of Putumayo">
@@ -109,9 +109,9 @@ __SYMBOLS__
 <div class="atlasScroll">
 <div id="carto"></div><div class="mapnav"><label for="places" data-en="Explore a place">Explorar un lugar</label><select id="places" aria-label="Elegir municipio o lugar" data-label="Select a municipality or place"></select></div>
 <article id="history" aria-live="polite"></article></div></dialog>
-<dialog id="paper" aria-label="Periódico Loverboy" data-label="Loverboy newspaper">
+<dialog id="paper" aria-label="Periódico RAXT" data-label="RAXT newspaper">
 <div class="paperline"><span>VOL. I &nbsp; · &nbsp; No. 01</span><span data-en="Tuesday, December 22, 2026">Martes, 22 de diciembre de 2026</span><button class="close" aria-label="Cerrar periódico" data-label="Close newspaper">×</button></div>
-<div class="editor"><h2>Loverboy</h2>
+<div class="editor"><h2>RAXT</h2>
 <div class="motto" data-en="Music and stories from San Pedro, Putumayo">Música y crónicas desde San Pedro, Putumayo</div>
 <div id="story"></div></div></dialog>
 <dialog id="photo" aria-label="Fotografía" data-label="Photograph"><button class="close" aria-label="Cerrar foto" data-label="Close photo">×</button><figure><img alt=""><figcaption aria-live="polite"><p></p><a href="__IG__" class="underline" target="_blank" rel="noopener noreferrer" data-en="View on Instagram" hidden>Ver en Instagram</a></figcaption></figure>

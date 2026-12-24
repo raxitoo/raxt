@@ -185,7 +185,7 @@ footer small{color:#aaa;font-size:.77rem}
 .gazette:before,.gazette:after{content:'';transform:translate(1%,4%) rotate(3deg)}
 .gazette:after{transform:translate(-2%,2%) rotate(-4deg)}
 .frontPage{padding:5%;z-index:1;background:linear-gradient(94deg,#c4ad87,#f6e7c7 12%,#e1cdab 48%,#ccbc9b 49%,#f4e6c6 53%,#ead7b5);text-align:center}
-.frontPage b{font:normal 20.6cqw/.98 Tinta;letter-spacing:-.05em;border-bottom:2px double;display:block;white-space:nowrap}
+.frontPage b{font:normal 23cqw/.92 Tinta;letter-spacing:-.05em;border-bottom:2px double;display:block;white-space:nowrap}
 .frontPage span{display:block;font:700 4.9cqw/1.4 Georgia;border-bottom:1px solid;text-transform:uppercase}
 .frontPage em{display:block;font:bold 10.5cqw/1.38 Georgia;letter-spacing:-.05em}
 .frontPage i{display:inline-block;width:45%;height:33%;background:repeating-linear-gradient(#2b1e17b3 0 1px,transparent 1px 2.6px)}
@@ -461,16 +461,14 @@ nav{left:50%;gap:clamp(18px,2.8vw,58px)}
 .dusk{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none;z-index:3}
 #welcome.fading>*{visibility:hidden}#welcome.fading{pointer-events:none;will-change:opacity}
 .occasion,.occasion canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.occasion{transition:opacity .35s}
-#welcome.opening .occasion{opacity:0}
-.greeting{position:absolute;inset:calc(50% + min(26.5vw,22svh,255px) + 2.5svh) 0 auto;text-align:center;filter:drop-shadow(0 2px 8px #010413);animation:glowIn .85s cubic-bezier(.17,.87,.33,1) both}
-.greeting strong{display:inline-block;color:#ffda75;background:linear-gradient(#fff9ed 5%,#ffe19a 43%,#edb43c 77%,#fff1be);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font:400 min(11vw,7.8svh,86px)/1.15 Tinta,Georgia,serif;letter-spacing:-.028em;padding:.05em .15em}
-.greeting span{display:flex;align-items:center;justify-content:center;gap:1.1em;color:#fff4d8;margin-top:.5em;font:700 clamp(10px,min(2.7vw,1.66svh),17px)/1.35 Archivo,sans-serif;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase}
+.occasion{z-index:4;pointer-events:auto;cursor:pointer;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 33%,#11244a 0%,#07112b 46%,#010413 97%);animation:nightIn .4s ease-out both}
+@keyframes nightIn{from{opacity:0}to{opacity:1}}
+.greeting{position:relative;z-index:1;text-align:center;filter:drop-shadow(0 2px 8px #010413);animation:glowIn .85s cubic-bezier(.17,.87,.33,1) both}
+.greeting strong{display:inline-block;color:#ffda75;background:linear-gradient(#fff9ed 5%,#ffe19a 43%,#edb43c 77%,#fff1be);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font:400 min(13.5vw,16svh,148px)/1.15 Tinta,Georgia,serif;letter-spacing:-.028em;padding:.05em .15em}
+.greeting span{display:flex;align-items:center;justify-content:center;gap:1.1em;color:#fff4d8;margin-top:.5em;font:700 clamp(12px,min(3.1vw,2.5svh),24px)/1.35 Archivo,sans-serif;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase}
 .greeting span:before,.greeting span:after{content:"";width:3.5em;height:1px;background:linear-gradient(90deg,transparent,#ffcf6f)}
 .greeting span:after{transform:rotate(180deg)}
 .newYear .greeting span{font-size:clamp(15px,min(4.8vw,3.1svh),32px);margin-top:.2em}
-@media(max-width:720px){.greeting{top:calc(50% + min(34vw,23.5svh) + 2.5svh)}}
-@media(max-height:420px){.greeting{top:74%;font-size:6svh}.greeting span{margin-top:.15em}}
 @keyframes glowIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 .opening .jewel{transition:none}
 .opening .dusk{will-change:opacity}

@@ -10,62 +10,53 @@ export function occasionAt(now){
   return {}
 }
 
-// Try once on arrival. Where audible autoplay is blocked, reuse the first
-// interaction with the page. The welcome animation never waits for playback.
+// Open the audio context during the tap itself. Playback is cued only by the
+// final map frame, without a second gesture or a custom permission dialog.
 export function santaLaugh(){
-  const audio=new Audio('assets/santa.mp3')
-  const events=['touchend','click','keydown']
-  const off=()=>events.forEach(event=>document.removeEventListener(event,play,true))
-  function play(){
-    if(audio.ended||!audio.paused)return
-    audio.play().then(off).catch(error=>{
-      if(error.name!=='NotAllowedError')off()
-    })
-  }
-  events.forEach(event=>document.addEventListener(event,play,{capture:true,passive:true}))
-  play()
-  return expired=>{
-    off()
-    if(expired)audio.pause()
-  }
+  const Context=window.AudioContext||window.webkitAudioContext
+  if(!Context)return
+  let context,stopped=false
+  try{
+    context=new Context()
+    const ready=Promise.all([
+      context.resume(),
+      fetch('assets/santa.mp3').then(r=>r.arrayBuffer()).then(data=>context.decodeAudioData(data))
+    ]).then(([,buffer])=>buffer).catch(()=>null)
+    return {
+      async play(){
+        const buffer=await ready
+        if(stopped||!buffer||context.state!=='running')return
+        const voice=context.createBufferSource()
+        voice.buffer=buffer
+        voice.connect(context.destination)
+        voice.start()
+      },
+      stop(){stopped=true;context.close().catch(()=>{})}
+    }
+  }catch{context?.close().catch(()=>{})}
 }
 
-export function celebrate(intro,language,motion){
-  let current,clock,layer,stopEffects,stopAudio
-  function clear(expired){
-    stopAudio?.(expired)
-    stopEffects?.()
-    layer?.remove()
-    stopAudio=stopEffects=layer=null
-  }
-  function refresh(){
-    clearTimeout(clock)
-    const now=Date.now(),{name,next}=occasionAt(now)
-    if(next)clock=setTimeout(refresh,Math.min(2147483647,next-now+1))
-    if(current===name)return
-    clear(true)
-    current=name
-    if(!name||intro.hidden||intro.classList.contains('opening'))return
-    const christmas=name==='christmas',en=language==='en'
-    layer=document.createElement('div')
-    layer.className='occasion '+name
-    layer.innerHTML='<canvas aria-hidden="true"></canvas><div class="greeting"><strong></strong> <span></span></div>'
-    layer.querySelector('strong').textContent=christmas?(en?'Merry Christmas':'Feliz Navidad'):(en?'Happy New Year':'Feliz Año Nuevo')
-    layer.querySelector('span').textContent=christmas?(en?'to everyone':'para todos'):'2027'
-    intro.append(layer)
-    if(!motion.matches)stopEffects=festiveSky(layer.querySelector('canvas'),christmas)
-    if(christmas)stopAudio=santaLaugh()
-  }
-  refresh()
-  document.addEventListener('visibilitychange',refresh)
+export function celebrate(intro,language,motion,event,now,laugh,finish){
+  const christmas=event.name==='christmas',en=language==='en'
+  const layer=document.createElement('div')
+  layer.className='occasion '+event.name
+  layer.setAttribute('role','status')
+  layer.innerHTML='<canvas aria-hidden="true"></canvas><div class="greeting"><strong></strong> <span></span></div>'
+  layer.querySelector('strong').textContent=christmas?(en?'Merry Christmas':'Feliz Navidad'):(en?'Happy New Year':'Feliz Año Nuevo')
+  layer.querySelector('span').textContent=christmas?(en?'to everyone':'para todos'):'2027'
+  intro.append(layer)
+  const stopEffects=festiveSky(layer.querySelector('canvas'),christmas,motion.matches)
+  if(christmas)laugh?.play()
+  const timer=setTimeout(finish,Math.min(christmas?3550:4300,event.next-now))
+  layer.addEventListener('click',finish,{once:true})
   return ()=>{
-    clearTimeout(clock)
-    document.removeEventListener('visibilitychange',refresh)
-    clear(false)
+    clearTimeout(timer)
+    stopEffects?.()
+    layer.remove()
   }
 }
 
-export function festiveSky(canvas,snow){
+export function festiveSky(canvas,snow,still){
   const ctx=canvas.getContext('2d')
   if(!ctx)return
   let w,h,frame
@@ -77,15 +68,58 @@ export function festiveSky(canvas,snow){
   }
   size()
   addEventListener('resize',size)
-  const flakes=Array.from({length:Math.min(125,Math.ceil(w/7))},()=>({
+  const flakes=Array.from({length:Math.min(180,Math.ceil(w/6)+40)},()=>({
     x:Math.random(),y:Math.random(),depth:Math.random(),phase:Math.random()*6.28
   }))
+  const light=document.createElement('canvas')
+  light.width=light.height=140
+  const bulb=light.getContext('2d'),halo=bulb.createRadialGradient(70,70,0,70,70,70)
+  for(const [stop,color] of [[0,'#fffee3'],[.055,'#fff9db'],[.095,'#ffcf63'],[.15,'#ffad3375'],[.42,'#fd992920'],[1,'#fd992900']])halo.addColorStop(stop,color)
+  bulb.fillStyle=halo
+  bulb.fillRect(0,0,140,140)
+  function lights(t){
+    const count=Math.round(w/42)+3
+    ctx.save()
+    ctx.globalCompositeOperation='lighter'
+    for(let i=0;i<=count;i++){
+      const u=i/count, x=u*w, y=h*(.031+.121*Math.sin(u*Math.PI)+.025*Math.cos(u*9))+(i%3)*5
+      const pulse=.8+.2*Math.cos(t*2.4+i*5.5)
+      const r=(22+(i*13%21))*pulse
+      ctx.globalAlpha=pulse
+      ctx.drawImage(light,x-r,y-r,r*2,r*2)
+      const low=(i*37%count)/count
+      ctx.globalAlpha=pulse*.35
+      ctx.drawImage(light,low*w-r,h*(.9+.08*Math.sin(i*7+t*.38))-r,2*r,2*r)
+    }
+    ctx.restore()
+  }
+  function crystal(x,y,r,angle){
+    ctx.save()
+    ctx.translate(x,y)
+    ctx.rotate(angle)
+    ctx.strokeStyle='#ecf7ff'
+    ctx.lineCap='round';ctx.lineWidth=r*.105
+    ctx.beginPath()
+    for(let i=0;i<6;i++){
+      ctx.moveTo(0,0);ctx.lineTo(r,0)
+      ctx.moveTo(.76*r,-.22*r);ctx.lineTo(.55*r,0);ctx.lineTo(.76*r,.22*r)
+      ctx.rotate(Math.PI/3)
+    }
+    ctx.stroke()
+    ctx.restore()
+  }
   function snowfall(t){
+    lights(t)
     for(const {x,y,depth,phase} of flakes){
       const px=x*w+Math.sin(t*.72+phase)*(10+12*depth)+t*4
       const py=(y*h+t*(20+depth*46))%(h+32)-16
       const r=.8+depth**3*2.35
       ctx.globalAlpha=(.34+.5*depth)*(.84+.16*Math.sin(t*2+phase))
+      if(Math.abs(py-h/2)<Math.min(w*.14,h*.16)&&Math.abs(px-w/2)<w*.41)ctx.globalAlpha*=.15
+      if(depth>.81){
+        crystal((px+w)%w,py,r*3.75,t*.52+phase)
+        continue
+      }
       ctx.fillStyle=depth>.94?'#ffe6a3':'#fff'
       ctx.beginPath()
       ctx.arc((px+w)%w,py,r,0,2*Math.PI)
@@ -125,8 +159,8 @@ export function festiveSky(canvas,snow){
     const t=(now-start)/1000
     if(snow)snowfall(t)
     else fireworks(t)
-    frame=requestAnimationFrame(draw)
+    if(!still)frame=requestAnimationFrame(draw)
   }
-  frame=requestAnimationFrame(draw)
+  draw(start+1)
   return ()=>{cancelAnimationFrame(frame);removeEventListener('resize',size)}
 }

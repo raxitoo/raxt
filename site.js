@@ -24,7 +24,7 @@ function drawFoil(){
 }
 const clamp=x=>Math.min(1,Math.max(0,x)),smooth=p=>p*p*(3-2*p)
 const segment=(t,start,duration)=>smooth(clamp((t-start)/duration))
-let running=false,fade,stopCelebration
+let running=false,fade,stopCelebration,laugh
 function velvet(w,h,d){
   const cloth=$('#velvet'),c=cloth.getContext('2d',{alpha:false})
   const realW=cloth.width=Math.round(w*d),realH=cloth.height=Math.round(h*d)
@@ -84,7 +84,8 @@ function resize(){
 }
 function iosIntro(active){window.webkit?.messageHandlers?.intro?.postMessage(active)}
 function enter(instant=false){
-  stopCelebration?.()
+  stopCelebration?.();stopCelebration=null
+  laugh?.stop();laugh=null
   running=false;cancelAnimationFrame(fade)
   function clearWelcome(){
     intro.hidden=true
@@ -171,9 +172,16 @@ function moltenGold(width,size){
 }
 // Each position is derived from elapsed time, including on 60 Hz and 120 Hz displays.
 function openLock(){
-  if(motion.matches)return enter(true)
-  if(running)return
+  if(running||intro.hidden)return
   running=true
+  const holiday=occasionAt(Date.now()).name
+  if(holiday==='christmas')laugh=santaLaugh()
+  function afterMap(){
+    const now=Date.now(),event=occasionAt(now)
+    if(!event.name)return enter(motion.matches)
+    stopCelebration=celebrate(intro,lang,motion,event,now,laugh,()=>enter(motion.matches))
+  }
+  if(motion.matches)return afterMap()
   const width=mapShape.clientWidth,height=mapShape.clientHeight
   const size=$('.locket').clientWidth,reach=innerWidth/2+size*.65
   const threads=moltenGold(width,size),maxScale=Math.log(18*Math.max(1,innerHeight/width))
@@ -206,7 +214,7 @@ function openLock(){
     mapShape.style.opacity=segment(t,80,145)
     dusk.style.opacity=segment(t,2050,695)
     if(t<2780)requestAnimationFrame(stretch)
-    else enter()
+    else afterMap()
   }
   requestAnimationFrame(stretch)
 }
@@ -469,7 +477,7 @@ function renderPaper(){
   }).join('')
   const pressPhoto=photos.find(p=>p.id==='blanco')
   const feature='<article class="lead"><div class="column"><h3>'+escapeHTML(heading)+'</h3><h4>'+tr('De las batallas de freestyle a la firma de Loverboy','From freestyle battles to the Loverboy signature')+'</h4><div class="newsprint">'+group(profile.slice(0,3))+'</div></div><div class="column"><figure><button type="button" data-photo="'+photos.indexOf(pressPhoto)+'"><img src="'+escapeHTML(pressPhoto.url)+'" alt="'+escapeHTML(caption(pressPhoto))+'"></button><figcaption>'+tr('Archivo RAXT','RAXT archives')+'</figcaption></figure><h3>'+tr('Una ventana encendida','A light in the window')+'</h3><div class="newsprint">'+group(profile.slice(3))+'</div></div></article>'
-  $('#story').innerHTML='<div class="headlines">'+teaser+'</div>'+feature+'<div class="paperSection">'+tr('El archivo de los sencillos','The singles archive')+'</div><div class="reviews">'+articles+'</div><div class="colophon"><b>Loverboy</b><span>San Pedro · Putumayo · Colombia</span>'+ext(geo.sources.pedro[1],tr('Archivo de Colón','Colón archives'))+'<button id="backTop">'+tr('Volver al titular','Back to the headline')+'</button></div>'
+  $('#story').innerHTML='<div class="headlines">'+teaser+'</div>'+feature+'<div class="paperSection">'+tr('El archivo de los sencillos','The singles archive')+'</div><div class="reviews">'+articles+'</div><div class="colophon"><b>RAXT</b><span>San Pedro · Putumayo · Colombia</span>'+ext(geo.sources.pedro[1],tr('Archivo de Colón','Colón archives'))+'<button id="backTop">'+tr('Volver al titular','Back to the headline')+'</button></div>'
   $('#backTop').onclick=()=>paper.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})
 }
 $('#story').onclick=e=>{
@@ -616,10 +624,7 @@ if(entry||fromHash||location.hash==='#periodico'){
     if(location.hash==='#'+fromHash.id)fromHash.scrollIntoView({behavior:'instant'})
   }))
   if(entry==='periodico'||location.hash==='#periodico')$('.gazette').click()
-}else{
-  resize()
-  stopCelebration=celebrate(intro,lang,motion)
-}
+}else resize()
 ready(!preview&&newsletter.url&&newsletter.key)
 if(!live&&newsletter.signup&&new URL(newsletter.signup).origin!==location.origin){
   subscription.hidden=true
